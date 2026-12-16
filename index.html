@@ -167,45 +167,64 @@ const botTaunt=b=>{if(Math.random()<b.chatty)send("taunt",{n:b.name,t:pick(TAUNT
 /* ---------- anfitrião robô ---------- */
 let zoeira=store("zoeira")==="1";
 const ZOA={
-  ola:n=>[`Olha quem chegou: ${n}. Puta merda, lá vem.`,`Fala, ${n}, seu Zé ruela. Aqui é o Doutor Verbete.`],
+  ola:["Olha quem chegou. Puta merda, lá vem.","Fala, seu Zé ruela. Aqui é o Doutor Verbete."],
   intro:["Vamos começar, seus Zé ruela!","Senta a bunda aí, cambada, que lá vem palavra.","Atenção, seus mentirosos do caralho."],
   pressa:["Bora, termina logo, seus pé de breque!","Puta que pariu, tão escrevendo a Bíblia?","Anda, caralho! Até minha avó já tinha mandado."],
   pressaVoto:["Bora votar, seus pé de breque!","Vota logo nessa porra!","Tá escolhendo marido? Vota, caralho!"],
-  voto:["Geral respondeu, até que enfim. Que porra significa","Acabou a enrolação, cambada. O que diabos é"],
-  caiu:["Aah, pa puta que pariu, viu! Rá, rá, rá, rá!","Rá, rá, rá! Mas é muito trouxa, puta merda!","Caiu feito um pato, seu Zé ruela! Rá, rá, rá!"],
+  voto:[["Geral respondeu, até que enfim.",w=>`Que porra significa ${w}?`],["Acabou a enrolação, cambada.",w=>`O que diabos é ${w}?`]],
+  caiu:["Aah, pa puta que pariu, viu!","Mas é muito trouxa, puta merda!","Caiu feito um pato, seu Zé ruela!"],
+  risada:"Ha, ha! Ha, ha, ha!",
   esperto:["Ninguém caiu? Ah, vá pra merda, hein.","Olha só, os pé de breque sabem ler. Puta que pariu."],
-  fim:n=>[`Acabou, porra! Parabéns, ${n}! Que rodada de mentira do caralho!`,`Fim de papo, cambada. Deu ${n} nessa porra.`]
+  fim:["Acabou, porra! Que rodada de mentira do caralho!","Fim de papo, cambada. Vê aí quem ganhou essa porra."]
 };
+let CLIPS={},turn=0; const player=new Audio();
+fetch("voz/lista.json").then(r=>r.ok?r.json():{}).then(j=>CLIPS=j).catch(()=>{});
+const SILENCE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+addEventListener("pointerdown",()=>{if(!player.src){player.src=SILENCE;player.play().catch(()=>{})}},{once:true});
+function hush(){turn++;player.pause();if(window.speechSynthesis)speechSynthesis.cancel()}
 function say(lines){
-  const sp=window.speechSynthesis; if(!sp||muted)return; sp.cancel();
-  const v=sp.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));
-  lines.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.02;u.pitch=.8;sp.speak(u)});
+  if(muted)return; hush(); const my=turn, sp=window.speechSynthesis;
+  const device=(t,next)=>{if(!sp)return next();const u=new SpeechSynthesisUtterance(t),v=sp.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));u.lang="pt-BR";if(v)u.voice=v;u.rate=1.02;u.pitch=.8;u.onend=u.onerror=next;sp.speak(u)};
+  const step=i=>{if(my!==turn||i>=lines.length)return;const t=lines[i],next=()=>{if(my===turn)step(i+1)};
+    if(!CLIPS[t])return device(t,next);
+    let done=false;const fall=()=>{if(!done&&my===turn){done=true;device(t,next)}};
+    player.onended=next;player.onerror=fall;player.src="voz/"+CLIPS[t]+".mp3";player.play().catch(fall)};
+  step(0);
 }
 const zoaLabel=()=>zoeira?"Boca suja: LIGADA (com palavrão)":"Boca suja: desligada";
 function bindZoa(){document.querySelectorAll("[data-zoa]").forEach(b=>b.onclick=()=>{zoeira=!zoeira;store("zoeira",zoeira?"1":"0");b.textContent=zoaLabel();if(zoeira)say(["Agora sim, seus Zé ruela!"])})}
+function allLines(){
+  const L=[...ZOA.ola,...ZOA.intro,...ZOA.pressa,...ZOA.pressaVoto,...ZOA.voto.map(v=>v[0]),...ZOA.caiu,ZOA.risada,...ZOA.esperto,...ZOA.fim,
+    "Olá. Aqui é o Doutor Verbete.","Sala criada.","Agora sim, seus Zé ruela!","Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra.","Todos responderam.","Podem votar.","Ninguém caiu. Que turma esperta."];
+  for(let i=1;i<=20;i++)L.push(`Rodada ${i}.`,`Número ${i}.`);
+  for(let i=1;i<=10;i++)L.push(`${i} ${i>1?"caíram":"caiu"} na lorota.`);
+  for(const [w,d] of WORDS)L.push(`A palavra é: ${w}.`,`O que significa ${w}?`,...ZOA.voto.map(v=>v[1](w)),`A resposta certa é: ${d}.`);
+  return [...new Set(L)];
+}
 function direct(){
   const k=H.phase+H.round; if(k===stage)return; stage=k; const r=H.round, ph=H.phase;
   let lines=[];
   if(ph==="write"){
-    lines=[pick(zoeira?ZOA.intro:["Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra."]),`Rodada ${r}. A palavra é: ${H.word[0]}.`];
+    lines=[pick(zoeira?ZOA.intro:["Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra."]),`Rodada ${r}.`,`A palavra é: ${H.word[0]}.`];
     const word=H.word, ai=bots.length?askAI(word):{};
     if(zoeira)later((T_WRITE-40)*1000,r,ph,()=>say([pick(ZOA.pressa)]));
     bots.forEach(b=>later(rnd(5000,18000),r,ph,async()=>{const f=(await ai)[b.name];if(H.round!==r||H.phase!==ph)return;botTaunt(b);
       hostAct({type:"answer",id:b.id,round:r,text:typeof f==="string"&&f.trim()?f:b.write(word[0])})}));
   }else if(ph==="vote"){
-    lines=[zoeira?`${pick(ZOA.voto)} ${H.word[0]}?`:`Todos responderam. O que significa ${H.word[0]}?`,...H.options.map((o,i)=>`Número ${i+1}. ${o.text}.`),"Podem votar."];
+    const q=zoeira?pick(ZOA.voto):["Todos responderam.",w=>`O que significa ${w}?`];
+    lines=[q[0],q[1](H.word[0]),...H.options.flatMap((o,i)=>[`Número ${i+1}.`,`${o.text}.`]),"Podem votar."];
     const read=muted?0:lines.join(" ").length*70; H.deadline=Date.now()+T_VOTE*1000+read;
     if(zoeira)later(read+(T_VOTE-25)*1000,r,ph,()=>say([pick(ZOA.pressaVoto)]));
     bots.forEach(b=>later(read+rnd(2000,9000),r,ph,()=>hostAct({type:"vote",id:b.id,round:r,k:b.choose(H.options,H.word[1])})));
   }else if(ph==="reveal"){
     const fooled=Object.values(H.votes).filter(k=>!H.options.find(o=>o.k===k).real).length;
     lines=[`A resposta certa é: ${H.word[1]}.`,fooled?`${fooled} ${fooled>1?"caíram":"caiu"} na lorota.`:(zoeira?pick(ZOA.esperto):"Ninguém caiu. Que turma esperta.")];
-    if(zoeira&&fooled)lines.push(pick(ZOA.caiu));
+    if(zoeira&&fooled)lines.push(pick(ZOA.caiu),ZOA.risada);
     bots.forEach(b=>setTimeout(()=>botTaunt(b),rnd(1000,5000)));
   }else if(ph==="end"){
     const top=Math.max(...H.players.map(p=>p.score));
     const win=H.players.filter(p=>p.score===top).map(p=>p.name).join(" e ");
-    lines=[zoeira?pick(ZOA.fim(win)):`Fim de jogo. Parabéns, ${win}!`];
+    lines=zoeira?[pick(ZOA.fim)]:[`Fim de jogo. Parabéns, ${win}!`];
   }
   say(lines);
 }
@@ -248,11 +267,12 @@ function render(){
     <button id="in">Entrar na sala</button><button class="alt" id="new">Criar sala</button></div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Jogar sozinho contra robôs</b><div class="row">${[4,6,9].map(n=>`<button data-bots="${n}">${n} robôs</button>`).join("")}</div></div>
     <button class="alt" data-zoa>${zoaLabel()}</button>
+    <p class="tag">Voz sintética: Otávio, com o modelo Phonon da Gradium (CC BY-NC 4.0, uso não comercial).</p>
     <p class="tag">Ganhe 2 ao achar o significado verdadeiro, 1 por cada pessoa que cair na sua lorota e 3 se acertar escrevendo. De ${MIN} a ${MAX} jogadores.</p>`;
     bindZoa();
     const go=(code,asHost)=>{if(asHost)say(["Sala criada."]);name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
       $("#in").disabled=$("#new").disabled=true;if(asHost)host();connect(code,()=>act("join",{name}))};
-    app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say([zoeira?pick(ZOA.ola(name)):"Olá, "+name+". Aqui é o Doutor Verbete."]);startSolo(+b.dataset.bots)});
+    app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say([zoeira?pick(ZOA.ola):"Olá. Aqui é o Doutor Verbete."]);startSolo(+b.dataset.bots)});
     $("#in").onclick=()=>go($("#cd").value.trim().toUpperCase(),false);
     $("#new").onclick=()=>go(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),true);
     return;
@@ -287,7 +307,7 @@ function render(){
   on("ok",()=>{if(!draft.trim())return toast("Escreve alguma coisa!");sent=true;act("answer",{text:draft});$("#ok").textContent="Enviado! (pode trocar)"});
   on("start",()=>{H.players.forEach(p=>p.score=0);nextRound()});
   on("next",nextRound);
-  bindZoa();on("mute",()=>{muted=!muted;if(muted&&window.speechSynthesis)speechSynthesis.cancel();render()});
+  bindZoa();on("mute",()=>{muted=!muted;if(muted)hush();render()});
   on("again",()=>{H.round=0;H.phase="lobby";H.players.forEach(p=>p.score=0);H.gain={};publish()});
   on("share",()=>{const url=location.href.split("?")[0]+"?sala="+room;if(navigator.share)navigator.share({title:"Lorota!",text:"Entra na minha sala "+room,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast("Link copiado!"))});
   app.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{H.fill=+b.dataset.fill;syncBots();render.sig="";publish()});
