@@ -68,8 +68,8 @@ function host(){
 const P=id=>H.players.find(p=>p.id===id);
 function hostAct(a){
   if(a.type==="join"){
-    if(!P(a.id)){ if(H.players.length>=MAX||H.phase!=="lobby"){send("state",{deny:a.id,full:H.players.length>=MAX});return}
-      H.players.push({id:a.id,name:String(a.name).slice(0,14),score:0}) }
+    if(!P(a.id)){ if(H.players.length>=MAX&&H.phase==="lobby"&&bots.length){const b=bots.pop();H.players=H.players.filter(p=>p.id!==b.id)} if(H.players.length>=MAX||H.phase!=="lobby"){send("state",{deny:a.id,full:H.players.length>=MAX});return}
+      H.players.push({id:a.id,name:String(a.name).slice(0,14),score:0});syncBots() }
   }
   if(!P(a.id))return;
   if(a.type==="answer"&&H.phase==="write"&&a.round===H.round){
@@ -147,7 +147,7 @@ function newBot(n){
   };
 }
 const later=(ms,round,phase,f)=>setTimeout(()=>{if(H.round===round&&H.phase===phase)f()},ms);
-const botTaunt=b=>{if(Math.random()<b.chatty)toast(b.name+": "+pick(TAUNTS))};
+const botTaunt=b=>{if(Math.random()<b.chatty)send("taunt",{n:b.name,t:pick(TAUNTS)})};
 
 /* ---------- anfitrião robô ---------- */
 function say(lines){
@@ -160,7 +160,7 @@ function direct(){
   let lines=[];
   if(ph==="write"){
     lines=[pick(["Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra."]),`Rodada ${r}. A palavra é: ${H.word[0]}.`];
-    const word=H.word, ai=askAI(word);
+    const word=H.word, ai=bots.length?askAI(word):{};
     bots.forEach(b=>later(rnd(5000,18000),r,ph,async()=>{const f=(await ai)[b.name];if(H.round!==r||H.phase!==ph)return;botTaunt(b);
       hostAct({type:"answer",id:b.id,round:r,text:typeof f==="string"&&f.trim()?f:b.write(word[0])})}));
   }else if(ph==="vote"){
@@ -176,6 +176,12 @@ function direct(){
     lines=[`Fim de jogo. Parabéns, ${H.players.filter(p=>p.score===top).map(p=>p.name).join(" e ")}!`];
   }
   say(lines);
+}
+function syncBots(){
+  if(!isHost||solo||H.phase!=="lobby")return;
+  const humans=H.players.filter(p=>!bots.some(b=>b.id===p.id)).length, want=Math.max(0,Math.min(MAX,H.fill||0)-humans);
+  while(bots.length>want){const b=bots.pop();H.players=H.players.filter(p=>p.id!==b.id)}
+  while(bots.length<want){const n=pick(BOTS.filter(n=>!bots.some(b=>b.name===n)));if(!n)break;const b=newBot(n);bots.push(b);H.players.push({id:b.id,name:b.name,score:0})}
 }
 function startSolo(n){
   solo=true;host();connected=true;room="SOLO";
@@ -220,6 +226,7 @@ function render(){
   let h=head;
   if(S.phase==="lobby"){
     h+=`${icon("ROBÔ","big")}<p style="text-align:center">Seu anfitrião robô</p>`+(solo?"":`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>`)+board();
+    if(isHost&&!solo)h+=`<b>Completar a sala com robôs</b><div class="row">${[0,5,7,10].map(n=>`<button data-fill="${n}" class="${(H.fill||0)===n?"sel":""}">${n?"até "+n:"não"}</button>`).join("")}</div>`;
     h+=isHost?`<div class="row"><b>Rodadas</b>${[5,8,12].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
   }else if(S.phase==="write"){
     h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div>
@@ -246,6 +253,7 @@ function render(){
   on("mute",()=>{muted=!muted;if(muted&&window.speechSynthesis)speechSynthesis.cancel();render()});
   on("again",()=>{H.round=0;H.phase="lobby";H.players.forEach(p=>p.score=0);H.gain={};publish()});
   on("share",()=>{const url=location.href.split("?")[0]+"?sala="+room;if(navigator.share)navigator.share({title:"Lorota!",text:"Entra na minha sala "+room,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast("Link copiado!"))});
+  app.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{H.fill=+b.dataset.fill;syncBots();render.sig="";publish()});
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{H.total=+b.dataset.n;render.sig="";publish()});
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{myVote=b.dataset.k;act("vote",{k:myVote});render()});
 }
