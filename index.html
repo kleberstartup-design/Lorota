@@ -214,7 +214,7 @@ function onState(s){
   const sig=JSON.stringify({...s,left:0}); if(sig!==render.sig){render.sig=sig;render()}
 }
 const slug=n=>norm(n).replace(/ /g,'-');
-const icon=n=>`<span class="icon">${esc(n[0]||'?').toUpperCase()}<img src="img/${slug(n)}.png" alt="" onerror="this.remove()"></span>`;
+const icon=n=>`<span class="icon">${esc(n[0]||'?').toUpperCase()}<img src="img/${slug(n)}.png" alt="" onload="if(this.previousSibling)this.previousSibling.remove()" onerror="this.remove()"></span>`;
 const host_=(c='')=>`<img class="host ${c}" src="verbete.webp" alt="Doutor Verbete">`;
 const board=()=>`<div class="card">${[...S.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="row" style="padding:4px 0">${icon(p.name)}<b>${esc(p.name)}</b><span class="sp"></span>${p.gain?`<span class="tag">+${p.gain}</span>`:""}<b>${p.score}</b></div>`).join("")}</div>`;
 const who=id=>esc((S.players.find(p=>p.id===id)||{}).name||"?");
