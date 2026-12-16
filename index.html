@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lorota! o jogo do dicionário</title>
+<style>
+:root{--bg:#2a1760;--card:#fff8e7;--ink:#1d1240;--y:#ffd23f;--r:#ff4f6d;--g:#19c37d;--c:#3ad1ff}
+*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS",system-ui,sans-serif}
+body{background:var(--bg) radial-gradient(#ffffff14 2px,transparent 2px) 0 0/22px 22px;color:#fff;min-height:100dvh}
+main{max-width:460px;margin:auto;padding:16px 14px 150px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:52px;text-align:center;color:var(--y);text-shadow:4px 4px 0 var(--r);transform:rotate(-3deg)}
+h2{text-align:center}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 6px 0 #0006}
+.word{font-size:36px;font-weight:900;text-align:center;overflow-wrap:anywhere}
+input,textarea{width:100%;border:3px solid var(--ink);border-radius:12px;padding:12px;font-size:17px;background:#fff;color:var(--ink)}
+button{border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:900;background:var(--y);color:var(--ink);box-shadow:0 5px 0 #0007;width:100%;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+button:disabled{opacity:.45}
+button.alt{background:var(--c)} button.opt{background:var(--card);text-align:left;font-weight:600} button.sel{background:var(--g)}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+.icon{width:38px;height:38px;flex:none;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:11px;font-weight:900}
+.icon.big{width:110px;height:110px;margin:auto;font-size:13px}
+.timer{font-size:22px;text-align:center;font-weight:900;color:var(--y)}
+.tag{font-size:13px;opacity:.75}
+#taunts{position:fixed;bottom:0;left:0;right:0;background:#170c3a;padding:8px;display:flex;gap:8px;overflow-x:auto}
+#taunts button{width:auto;flex:none;font-size:14px;padding:10px 12px;background:var(--r);color:#fff}
+#toasts{position:fixed;left:0;right:0;bottom:74px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:var(--y);color:var(--ink);padding:10px 16px;border-radius:30px;font-weight:900;max-width:92%;animation:pop .25s}
+@keyframes pop{from{transform:scale(.3) rotate(8deg)}}
+</style></head><body>
+<main id="app"></main><div id="toasts"></div><div id="taunts" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Troque aqui se quiser usar outro projeto Supabase
+const SB_URL="https://bqxsoamipkhacxiuznal.supabase.co", SB_KEY="sb_publishable__YLyCbKdH9VoOda2t3QI6w_fJAZh8Bu";
+const WORDS=[["Abantesma", "Fantasma, assombração"], ["Abstruso", "Difícil de entender, obscuro"], ["Acendrado", "Purificado, apurado"], ["Acepipe", "Petisco saboroso"], ["Açodado", "Apressado, precipitado"], ["Adejar", "Bater as asas, voejar"], ["Adrede", "De propósito, previamente"], ["Adunco", "Curvado como um gancho"], ["Alcândora", "Poleiro onde pousa o falcão"], ["Alcunha", "Apelido"], ["Algaravia", "Linguagem confusa, difícil de entender"], ["Algibeira", "Bolso da roupa"], ["Almocreve", "Homem que conduz bestas de carga"], ["Alvíssaras", "Recompensa a quem traz boas notícias"], ["Amanuense", "Funcionário que copiava textos à mão"], ["Ambages", "Rodeios, evasivas"], ["Anacoreta", "Pessoa que vive isolada, em retiro"], ["Anfractuoso", "Cheio de saliências, voltas e irregularidades"], ["Apaniguado", "Protegido, favorecido por alguém"], ["Apedeuta", "Pessoa sem instrução, ignorante"], ["Apoquentar", "Aborrecer, importunar"], ["Arrebol", "Vermelhidão do céu ao nascer ou pôr do sol"], ["Arroubo", "Êxtase, manifestação súbita de entusiasmo"], ["Assaz", "Bastante, suficientemente"], ["Atavio", "Enfeite, adorno"], ["Azáfama", "Grande pressa e agitação no trabalho"], ["Balbúrdia", "Desordem barulhenta"], ["Barregã", "Concubina, amante"], ["Basbaque", "Pessoa que se espanta com tudo"], ["Beletrista", "Quem cultiva as belas-letras"], ["Beócio", "Pessoa ignorante, boçal"], ["Bazófia", "Vaidade exagerada, fanfarronice"], ["Bisonho", "Inexperiente, acanhado"], ["Bonomia", "Bondade simples no jeito de ser"], ["Borborigmo", "Ronco da barriga causado por gases"], ["Bródio", "Banquete alegre, comilança"], ["Cafua", "Esconderijo escuro e miserável"], ["Calaceiro", "Vadio, preguiçoso"], ["Canhestro", "Desajeitado"], ["Caterva", "Bando de desordeiros"], ["Cediço", "Muito sabido, antiquado"], ["Chalaça", "Gracejo, zombaria"], ["Chistoso", "Engraçado, espirituoso"], ["Cizânia", "Discórdia"], ["Coevo", "Da mesma época"], ["Comezinho", "Simples, trivial"], ["Concupiscência", "Desejo intenso de bens e prazeres"], ["Conspícuo", "Notável, que chama atenção"], ["Contumaz", "Teimoso, que insiste no erro"], ["Coruscar", "Brilhar, faiscar"], ["Cotejo", "Comparação"], ["Debalde", "Em vão"], ["Defenestrar", "Jogar alguém ou algo pela janela"], ["Delíquio", "Desmaio"], ["Denodo", "Coragem, ousadia"], ["Derrocar", "Derrubar, demolir"], ["Desídia", "Preguiça, desleixo"], ["Diatribe", "Crítica violenta"], ["Diuturno", "Que dura muito tempo"], ["Dissoluto", "De costumes devassos"], ["Ébrio", "Bêbado"], ["Egrégio", "Ilustre, admirável"], ["Elidir", "Eliminar, suprimir"], ["Emérito", "Aposentado que mantém o título; muito competente"], ["Empedernido", "Endurecido, insensível"], ["Encômio", "Elogio"], ["Engodo", "Isca, artifício para enganar"], ["Ergástulo", "Cárcere, prisão"], ["Escorreito", "Correto, sem defeito"], ["Esdrúxulo", "Esquisito, extravagante"], ["Estentórico", "Diz-se da voz muito forte"], ["Estroina", "Pessoa extravagante e gastadora"], ["Estulto", "Tolo"], ["Exórdio", "Começo de um discurso"], ["Facúndia", "Facilidade para falar, eloquência"], ["Fagueiro", "Carinhoso, agradável"], ["Famélico", "Faminto"], ["Fátuo", "Presunçoso e tolo"], ["Fescenino", "Obsceno, licencioso"], ["Filáucia", "Amor-próprio exagerado, presunção"], ["Flébil", "Choroso, lacrimoso"], ["Frugal", "Moderado na comida, simples"], ["Fuzarca", "Farra, folia"], ["Gáudio", "Grande alegria"], ["Grei", "Rebanho; grupo de pessoas"], ["Guapo", "Bonito; corajoso"], ["Hebdomadário", "Semanal"], ["Hirsuto", "De pelos duros e eriçados"], ["Histrião", "Palhaço, comediante ridículo"], ["Idiossincrasia", "Jeito próprio de reagir de cada pessoa"], ["Ignóbil", "Desprezível, vil"], ["Impávido", "Destemido"], ["Ínclito", "Ilustre, célebre"], ["Incúria", "Falta de cuidado"], ["Inefável", "Que não se pode expressar em palavras"], ["Inextricável", "Que não se pode desembaraçar"], ["Insofismável", "Indiscutível"], ["Iracundo", "Propenso à ira"], ["Jaez", "Tipo, qualidade; também arreio de cavalo"], ["Jucundo", "Alegre, agradável"], ["Lábaro", "Estandarte, bandeira"], ["Lauto", "Farto, abundante"], ["Lhaneza", "Franqueza amável, simplicidade no trato"], ["Loquaz", "Falador"], ["Lúgubre", "Fúnebre, sombrio"], ["Macambúzio", "Tristonho, calado"], ["Mendaz", "Mentiroso"], ["Mequetrefe", "Sujeito intrometido e sem importância"], ["Mixórdia", "Mistura confusa"], ["Modorra", "Sonolência, moleza"], ["Mormaço", "Tempo quente, úmido e abafado"], ["Nababo", "Homem muito rico que vive no luxo"], ["Nefando", "Abominável"], ["Néscio", "Ignorante, tolo"], ["Nímio", "Excessivo"], ["Obnubilar", "Obscurecer, turvar o pensamento"], ["Ominoso", "Que anuncia desgraça"], ["Opíparo", "Farto e luxuoso, falando de refeição"], ["Ósculo", "Beijo"], ["Pachorra", "Lentidão, calma excessiva"], ["Paladino", "Defensor corajoso de uma causa"], ["Panaceia", "Remédio para todos os males"], ["Parvo", "Bobo, tolo"], ["Peralta", "Travesso"], ["Peremptório", "Decisivo, que não admite contestação"], ["Perfunctório", "Superficial, feito por obrigação"], ["Pernóstico", "Pedante, que fala difícil para aparecer"], ["Pífio", "Insignificante, sem valor"], ["Pletora", "Excesso, superabundância"], ["Prolixo", "Que usa palavras demais"], ["Pundonor", "Sentimento de honra e brio"], ["Quejando", "Semelhante, do mesmo tipo"], ["Quimera", "Fantasia impossível"], ["Ranzinza", "Mal-humorado e teimoso"], ["Rebotalho", "Resto sem valor, refugo"], ["Recôndito", "Escondido, íntimo"], ["Refestelar", "Acomodar-se com todo o conforto"], ["Sáfaro", "Estéril, que nada produz"], ["Salamaleque", "Cumprimento exagerado"], ["Sevandija", "Parasita; pessoa que vive à custa dos outros"], ["Sicofanta", "Delator, caluniador"], ["Soez", "Vulgar, grosseiro"], ["Solércia", "Astúcia, esperteza"], ["Sorumbático", "Triste, sombrio"], ["Súcia", "Bando de malandros"], ["Tergiversar", "Usar de rodeios e desculpas para fugir do assunto"], ["Tertúlia", "Reunião de amigos para conversar sobre arte e letras"], ["Ufano", "Orgulhoso, vaidoso"], ["Vetusto", "Muito antigo"], ["Vicissitude", "Mudança, revés da vida"], ["Vilipendiar", "Desprezar, humilhar"], ["Vitupério", "Insulto, ofensa"], ["Xexelento", "Ordinário, malcuidado"], ["Ziguezira", "Mal-estar ou doença indefinida"], ["Zoeira", "Barulheira, bagunça"]];
+const TAUNTS=["Confia no pai!","Essa eu li no dicionário","Tá mentindo descaradamente","Caiu igual um patinho","Isso nem é português","Minha vó fala isso","Chora não, bebê","Aurélio tá orgulhoso","Que lorota mal contada","Vai estudar!","Sou um gênio incompreendido","Bora, lesma!","Truco na sua definição","Eu nasci sabendo"];
+const MIN=new URLSearchParams(location.search).has("teste")?2:5, MAX=10, T_WRITE=90, T_VOTE=60;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const me=tab("id")||uid(); tab("id",me);
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>s.normalize("NFD").replace(/[^a-zA-Z0-9 ]/g,"").toLowerCase().trim();
+let ch,isHost=false,H=null,S=null,room="",name=store("nome")||"",draft="",myVote=null,sent=false,endAt=0,key="",connected=false;
+
+function connect(code,then){
+  const fail=why=>{if(connected)return;$("#app").innerHTML=`<div class="card"><h2>Não conectou</h2><p>${esc(why)}</p><p class="tag">Abra o link publicado direto no Chrome (não pela pré-visualização de um arquivo) e confira a internet.</p></div><button onclick="location.reload()">Tentar de novo</button>`};
+  setTimeout(()=>fail("O servidor não respondeu em 10 segundos."),10000);
+  window.onerror=m=>fail(String(m));
+  if(!window.supabase)return fail("A biblioteca de conexão não carregou.");
+  room=code;
+  ch=window.supabase.createClient(SB_URL,SB_KEY).channel("lorota-"+code,{config:{broadcast:{self:true}}});
+  ch.on("broadcast",{event:"act"},({payload})=>{if(isHost)hostAct(payload)})
+    .on("broadcast",{event:"state"},({payload})=>onState(payload))
+    .on("broadcast",{event:"taunt"},({payload})=>toast(payload.n+": "+payload.t))
+    .subscribe(st=>{if(st==="SUBSCRIBED"){connected=true;then()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){toast("Conexão falhou: "+st);fail("Erro do servidor: "+st)}});
+}
+const send=(event,payload)=>ch.send({type:"broadcast",event,payload});
+const act=(type,data={})=>send("act",{type,id:me,round:S&&S.round,...data});
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;$("#toasts").append(d);setTimeout(()=>d.remove(),3000);while($("#toasts").children.length>4)$("#toasts").firstChild.remove()}
+
+/* ---------- anfitrião: único que calcula o jogo ---------- */
+function host(){
+  H={phase:"lobby",players:[],round:0,total:8,used:[],word:null,answers:{},votes:{},options:[],deadline:0,gain:{}};
+  isHost=true;
+}
+const P=id=>H.players.find(p=>p.id===id);
+function hostAct(a){
+  if(a.type==="join"){
+    if(!P(a.id)){ if(H.players.length>=MAX||H.phase!=="lobby"){send("state",{deny:a.id,full:H.players.length>=MAX});return}
+      H.players.push({id:a.id,name:String(a.name).slice(0,14),score:0}) }
+  }
+  if(!P(a.id))return;
+  if(a.type==="answer"&&H.phase==="write"&&a.round===H.round){
+    const t=String(a.text).trim().slice(0,140); if(!t)return;
+    H.answers[a.id]=t; if(Object.keys(H.answers).length>=H.players.length)toVote();
+  }
+  if(a.type==="vote"&&H.phase==="vote"&&a.round===H.round){
+    const o=H.options.find(o=>o.k===a.k); if(!o||o.by.includes(a.id))return;
+    H.votes[a.id]=a.k; if(Object.keys(H.votes).length>=H.players.length)toReveal();
+  }
+  publish();
+}
+function nextRound(){
+  if(H.round>=H.total){H.phase="end";return publish()}
+  let free=WORDS.map((_,i)=>i).filter(i=>!H.used.includes(i)); if(!free.length){H.used=[];free=WORDS.map((_,i)=>i)}
+  const i=free[Math.random()*free.length|0]; H.used.push(i);
+  Object.assign(H,{phase:"write",round:H.round+1,word:WORDS[i],answers:{},votes:{},options:[],gain:{},deadline:Date.now()+T_WRITE*1000});
+  publish();
+}
+function toVote(){
+  const opts=[{k:uid(),text:H.word[1],by:[],real:true}];
+  for(const[id,t]of Object.entries(H.answers)){
+    const same=opts.find(o=>norm(o.text)===norm(t));
+    if(same)same.by.push(id); else opts.push({k:uid(),text:t,by:[id],real:false});
+  }
+  for(let i=opts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[opts[i],opts[j]]=[opts[j],opts[i]]}
+  H.options=opts;H.phase="vote";H.deadline=Date.now()+T_VOTE*1000;
+}
+function toReveal(){
+  const add=(id,n)=>{const p=P(id);if(p){p.score+=n;H.gain[id]=(H.gain[id]||0)+n}};
+  for(const[voter,k]of Object.entries(H.votes)){const o=H.options.find(o=>o.k===k); if(o.real)add(voter,2); else o.by.forEach(id=>add(id,1))}
+  // quem escreveu o significado verdadeiro ganha 3 (e não vota nele)
+  H.options.filter(o=>o.real).forEach(o=>o.by.forEach(id=>add(id,3)));
+  H.phase="reveal";H.deadline=0;
+}
+function publish(){
+  const reveal=H.phase==="reveal";
+  send("state",{phase:H.phase,round:H.round,total:H.total,word:H.word&&H.word[0],
+    players:H.players.map(p=>({...p,done:H.phase==="write"?p.id in H.answers:p.id in H.votes,gain:H.gain[p.id]||0})),
+    options:H.phase==="vote"?H.options.map(o=>({k:o.k,text:o.text,mine:o.by})):reveal?H.options.map(o=>({k:o.k,text:o.text,real:o.real,by:o.by,votes:Object.keys(H.votes).filter(v=>H.votes[v]===o.k)})):[],
+    left:H.deadline?Math.max(0,H.deadline-Date.now()):0});
+}
+setInterval(()=>{
+  if(isHost&&connected){ if(H.deadline&&Date.now()>H.deadline){H.phase==="write"?toVote():H.phase==="vote"&&toReveal()} publish() }
+  else if(connected&&name&&(!S||S.phase==="lobby")){act("join",{name});if(!S)toast("Procurando a sala... confira o código")}
+},2000);
+setInterval(()=>{const e=$("#t");if(e)e.textContent=Math.max(0,Math.ceil((endAt-Date.now())/1000))+"s"},250);
+
+/* ---------- telas ---------- */
+function onState(s){
+  if(s.deny){if(s.deny===me){alert(s.full?"Sala cheia (máx. 10).":"A partida já começou.");location.reload()}return}
+  S=s;endAt=Date.now()+s.left;
+  const k=s.phase+s.round; if(k!==key){key=k;draft="";myVote=null;sent=false}
+  const sig=JSON.stringify({...s,left:0}); if(sig!==render.sig){render.sig=sig;render()}
+}
+const icon=(t,c="")=>`<span class="icon ${c}">${t}</span>`;
+const board=()=>`<div class="card">${[...S.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="row" style="padding:4px 0">${icon("A"+(S.players.findIndex(x=>x.id===p.id)+1))}<b>${esc(p.name)}</b><span class="sp"></span>${p.gain?`<span class="tag">+${p.gain}</span>`:""}<b>${p.score}</b></div>`).join("")}</div>`;
+const who=id=>esc((S.players.find(p=>p.id===id)||{}).name||"?");
+const waiting=()=>`<p class="tag" style="text-align:center">Faltam: ${S.players.filter(p=>!p.done).map(p=>esc(p.name)).join(", ")||"ninguém"}</p>`;
+function render(){
+  const app=$("#app"); $("#taunts").hidden=!S;
+  const focused=document.activeElement&&document.activeElement.id==="def";
+  if(!S){
+    const inv=(new URLSearchParams(location.search).get("sala")||"").toUpperCase();
+    app.innerHTML=`${icon("LOGO","big")}<h1>Lorota!</h1><h2>Invente, engane e ria</h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <input id="nm" placeholder="Seu apelido" maxlength="14" value="${esc(name)}">
+    <input id="cd" placeholder="Código da sala" maxlength="4" value="${esc(inv)}" style="text-transform:uppercase">
+    <button id="in">Entrar na sala</button><button class="alt" id="new">Criar sala</button></div>
+    <p class="tag">Ganhe 2 ao achar o significado verdadeiro, 1 por cada pessoa que cair na sua lorota e 3 se acertar escrevendo. De ${MIN} a ${MAX} jogadores.</p>`;
+    const go=(code,asHost)=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
+      $("#in").disabled=$("#new").disabled=true;if(asHost)host();connect(code,()=>act("join",{name}))};
+    $("#in").onclick=()=>go($("#cd").value.trim().toUpperCase(),false);
+    $("#new").onclick=()=>go(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),true);
+    return;
+  }
+  if(!S.players.some(p=>p.id===me))return;
+  const head=S.round?`<div class="row"><b>Rodada ${S.round}/${S.total}</b><span class="sp"></span><span class="tag">Sala ${room}</span></div>`:"";
+  let h=head;
+  if(S.phase==="lobby"){
+    h+=`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>${board()}`;
+    h+=isHost?`<div class="row"><b>Rodadas</b>${[5,8,12].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
+  }else if(S.phase==="write"){
+    h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div>
+    <textarea id="def" rows="3" maxlength="140" placeholder="O que isso significa? Invente com cara de dicionário...">${esc(draft)}</textarea>
+    <button id="ok">${sent?"Enviado! (pode trocar)":"Mandar minha lorota"}</button>${waiting()}`;
+  }else if(S.phase==="vote"){
+    h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div><h2>Qual é o verdadeiro?</h2>`;
+    const knew=S.options.length; 
+    h+=S.options.map(o=>`<button class="opt ${myVote===o.k?"sel":""}" data-k="${o.k}" ${o.mine.includes(me)?"disabled":""}>${esc(o.text)}${o.mine.includes(me)?" (a sua)":""}</button>`).join("")+waiting();
+  }else if(S.phase==="reveal"){
+    h+=`<p class="word">${esc(S.word)}</p>`+[...S.options].sort((a,b)=>b.real-a.real).map(o=>`<div class="card" style="${o.real?"background:var(--g)":""}"><b>${esc(o.text)}</b><p class="tag">${o.real?"VERDADEIRO"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"Lorota de "+o.by.map(who).join(", ")}</p><p class="tag">${o.votes.length?"Caíram/votaram: "+o.votes.map(who).join(", "):"Ninguém votou"}</p></div>`).join("")+board();
+    h+=isHost?`<button id="next">${S.round>=S.total?"Ver o campeão":"Próxima palavra"}</button>`:"";
+  }else{
+    const top=Math.max(...S.players.map(p=>p.score));
+    h=`${icon("TROFÉU","big")}<h1>${S.players.filter(p=>p.score===top).map(p=>esc(p.name)).join(" & ")}</h1><h2>Rei da Lorota!</h2>${board()}`+(isHost?`<button id="again">Jogar de novo</button>`:"");
+  }
+  app.innerHTML=h;
+  const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
+  const d=$("#def"); if(d){d.oninput=()=>draft=d.value;if(focused){d.focus();d.setSelectionRange(draft.length,draft.length)}}
+  on("ok",()=>{if(!draft.trim())return toast("Escreve alguma coisa!");sent=true;act("answer",{text:draft});$("#ok").textContent="Enviado! (pode trocar)"});
+  on("start",()=>{H.players.forEach(p=>p.score=0);nextRound()});
+  on("next",nextRound);
+  on("again",()=>{H.round=0;H.phase="lobby";H.players.forEach(p=>p.score=0);H.gain={};publish()});
+  on("share",()=>{const url=location.href.split("?")[0]+"?sala="+room;if(navigator.share)navigator.share({title:"Lorota!",text:"Entra na minha sala "+room,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast("Link copiado!"))});
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{H.total=+b.dataset.n;render.sig="";publish()});
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{myVote=b.dataset.k;act("vote",{k:myVote});render()});
+}
+$("#taunts").innerHTML=TAUNTS.map(t=>`<button>${t}</button>`).join("");
+let last=0;$("#taunts").onclick=e=>{if(e.target.tagName!=="BUTTON"||Date.now()-last<1500)return;last=Date.now();send("taunt",{n:name,t:e.target.textContent})};
+render();
+</script></body></html>
