@@ -2,31 +2,46 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lorota! o jogo do dicionário</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Courier+Prime:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#2a1760;--card:#fff8e7;--ink:#1d1240;--y:#ffd23f;--r:#ff4f6d;--g:#19c37d;--c:#3ad1ff}
-*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS",system-ui,sans-serif}
-body{background:var(--bg) radial-gradient(#ffffff14 2px,transparent 2px) 0 0/22px 22px;color:#fff;min-height:100dvh}
-main{max-width:460px;margin:auto;padding:16px 14px 150px;display:flex;flex-direction:column;gap:12px}
-h1{font-size:52px;text-align:center;color:var(--y);text-shadow:4px 4px 0 var(--r);transform:rotate(-3deg)}
-h2{text-align:center}
-.card{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 6px 0 #0006}
-.word{font-size:36px;font-weight:900;text-align:center;overflow-wrap:anywhere}
-input,textarea{width:100%;border:3px solid var(--ink);border-radius:12px;padding:12px;font-size:17px;background:#fff;color:var(--ink)}
-button{border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:900;background:var(--y);color:var(--ink);box-shadow:0 5px 0 #0007;width:100%;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+:root{--paper:#f4efe3;--ink:#1c1a17;--red:#a8231c;--green:#1f6b45;--line:#b9ae95}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);min-height:100dvh;font-family:'Libre Caslon Text',Georgia,serif}
+main{max-width:460px;margin:auto;padding:16px 20px 150px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:52px;line-height:1.05;text-align:center}
+h2{text-align:center;font-size:19px;font-weight:400;font-style:italic}
+.card{padding:4px 0;border-bottom:1px solid var(--line)}
+.word{font-size:40px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.head{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:10px 0}
+input,textarea{width:100%;font:18px 'Libre Caslon Text',Georgia,serif;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:10px 2px}
+textarea{line-height:32px;border:0;padding:0 2px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);resize:none}
+button{font:700 17px 'Libre Caslon Text',Georgia,serif;min-height:48px;padding:10px 14px;width:100%;cursor:pointer;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:4px}
+button:active{transform:translateY(2px)}
 button:disabled{opacity:.45}
-button.alt{background:var(--c)} button.opt{background:var(--card);text-align:left;font-weight:600} button.sel{background:var(--g)}
+button.alt,.row button{background:transparent;color:var(--ink)}
+.row button.sel{background:var(--ink);color:var(--paper)}
+button.opt{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-weight:400;display:flex;gap:10px}
+button.opt.sel{background:#e4dbc4;box-shadow:inset 4px 0 var(--red)}
 .row{display:flex;gap:10px;align-items:center}
 .sp{flex:1}
-.icon{width:38px;height:38px;flex:none;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:11px;font-weight:900}
-.icon.big{width:110px;height:110px;margin:auto;font-size:13px}
-.timer{font-size:22px;text-align:center;font-weight:900;color:var(--y)}
-.tag{font-size:13px;opacity:.75}
-#taunts{position:fixed;bottom:0;left:0;right:0;background:#170c3a;padding:8px;display:flex;gap:8px;overflow-x:auto}
-#taunts button{width:auto;flex:none;font-size:14px;padding:10px 12px;background:var(--r);color:#fff}
+.icon{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:#e4dbc4;font:700 15px 'Courier Prime',monospace;position:relative}
+.icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.host{display:block;margin:auto;width:150px;mix-blend-mode:multiply;filter:contrast(1.1) brightness(1.02)}
+.host.mini{width:76px;flex:none;margin:0}
+.timer,.tag{font-family:'Courier Prime',monospace}
+.timer{font-size:22px;font-weight:700;color:var(--red);text-align:center}
+.tag{font-size:13px;line-height:1.4}
+.entry{position:relative;padding:12px 0;border-bottom:1px solid var(--line)}
+.entry p:first-child{font-size:17px;padding-right:112px}
+.st{position:absolute;right:2px;top:12px;font:700 16px Oswald,sans-serif;letter-spacing:1px;padding:2px 7px;border:3px double;border-radius:4px;transform:rotate(-11deg);color:var(--red);animation:bate .35s cubic-bezier(.3,1.6,.5,1) backwards}
+.st.v{color:var(--green)}
+@keyframes bate{from{opacity:0;transform:rotate(-25deg) scale(3)}}
+#taunts{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:3px double var(--ink);padding:8px;display:flex;gap:8px;overflow-x:auto}
+#taunts button{width:auto;flex:none;font:700 14px 'Courier Prime',monospace;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 #toasts{position:fixed;left:0;right:0;bottom:74px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
-.toast{background:var(--y);color:var(--ink);padding:10px 16px;border-radius:30px;font-weight:900;max-width:92%;animation:pop .25s}
-@keyframes pop{from{transform:scale(.3) rotate(8deg)}}
+.toast{background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:4px;font:14px 'Courier Prime',monospace;max-width:92%}
+@media (prefers-reduced-motion:reduce){.st{animation:none}}
 </style></head><body>
 <main id="app"></main><div id="toasts"></div><div id="taunts" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -198,8 +213,10 @@ function onState(s){
   const k=s.phase+s.round; if(k!==key){key=k;draft="";myVote=null;sent=false}
   const sig=JSON.stringify({...s,left:0}); if(sig!==render.sig){render.sig=sig;render()}
 }
-const icon=(t,c="")=>`<span class="icon ${c}">${t}</span>`;
-const board=()=>`<div class="card">${[...S.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="row" style="padding:4px 0">${icon("A"+(S.players.findIndex(x=>x.id===p.id)+1))}<b>${esc(p.name)}</b><span class="sp"></span>${p.gain?`<span class="tag">+${p.gain}</span>`:""}<b>${p.score}</b></div>`).join("")}</div>`;
+const slug=n=>norm(n).replace(/ /g,'-');
+const icon=n=>`<span class="icon">${esc(n[0]||'?').toUpperCase()}<img src="img/${slug(n)}.png" alt="" onerror="this.remove()"></span>`;
+const host_=(c='')=>`<img class="host ${c}" src="verbete.webp" alt="Doutor Verbete">`;
+const board=()=>`<div class="card">${[...S.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="row" style="padding:4px 0">${icon(p.name)}<b>${esc(p.name)}</b><span class="sp"></span>${p.gain?`<span class="tag">+${p.gain}</span>`:""}<b>${p.score}</b></div>`).join("")}</div>`;
 const who=id=>esc((S.players.find(p=>p.id===id)||{}).name||"?");
 const waiting=()=>`<p class="tag" style="text-align:center">Faltam: ${S.players.filter(p=>!p.done).map(p=>esc(p.name)).join(", ")||"ninguém"}</p>`;
 function render(){
@@ -207,7 +224,7 @@ function render(){
   const focused=document.activeElement&&document.activeElement.id==="def";
   if(!S){
     const inv=(new URLSearchParams(location.search).get("sala")||"").toUpperCase();
-    app.innerHTML=`${icon("LOGO","big")}<h1>Lorota!</h1><h2>Invente, engane e ria</h2>
+    app.innerHTML=`${host_()}<h1>Lorota!</h1><h2>o dicionário dos falsários</h2>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
     <input id="nm" placeholder="Seu apelido" maxlength="14" value="${esc(name)}">
     <input id="cd" placeholder="Código da sala" maxlength="4" value="${esc(inv)}" style="text-transform:uppercase">
@@ -216,7 +233,7 @@ function render(){
     <p class="tag">Ganhe 2 ao achar o significado verdadeiro, 1 por cada pessoa que cair na sua lorota e 3 se acertar escrevendo. De ${MIN} a ${MAX} jogadores.</p>`;
     const go=(code,asHost)=>{if(asHost)say(["Sala criada."]);name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
       $("#in").disabled=$("#new").disabled=true;if(asHost)host();connect(code,()=>act("join",{name}))};
-    app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say(["Olá, "+name+"."]);startSolo(+b.dataset.bots)});
+    app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say(["Olá, "+name+". Aqui é o Doutor Verbete."]);startSolo(+b.dataset.bots)});
     $("#in").onclick=()=>go($("#cd").value.trim().toUpperCase(),false);
     $("#new").onclick=()=>go(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),true);
     return;
@@ -225,26 +242,27 @@ function render(){
   const head=S.round?`<div class="row"><b>Rodada ${S.round}/${S.total}</b><span class="sp"></span><span class="tag">${solo?"Contra robôs":"Sala "+room}</span></div>`:"";
   let h=head;
   if(S.phase==="lobby"){
-    h+=`${icon("ROBÔ","big")}<p style="text-align:center">Seu anfitrião robô</p>`+(solo?"":`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>`)+board();
+    h+=`${host_()}<h2>Doutor Verbete, seu anfitrião</h2>`+(solo?"":`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>`)+board();
     if(isHost&&!solo)h+=`<b>Completar a sala com robôs</b><div class="row">${[0,5,7,10].map(n=>`<button data-fill="${n}" class="${(H.fill||0)===n?"sel":""}">${n?"até "+n:"não"}</button>`).join("")}</div>`;
     h+=isHost?`<div class="row"><b>Rodadas</b>${[5,8,12].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
   }else if(S.phase==="write"){
-    h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div>
-    <textarea id="def" rows="3" maxlength="140" placeholder="O que isso significa? Invente com cara de dicionário...">${esc(draft)}</textarea>
+    h+=`<div class="timer" id="t"></div><div class="head row">${host_("mini")}<p class="word sp">${esc(S.word)}</p></div>
+    <textarea id="def" rows="3" maxlength="140" placeholder="Escreva um verbete falso com cara de dicionário...">${esc(draft)}</textarea>
     <button id="ok">${sent?"Enviado! (pode trocar)":"Mandar minha lorota"}</button>${waiting()}`;
   }else if(S.phase==="vote"){
-    h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div><h2>Qual é o verdadeiro?</h2>`;
+    h+=`<div class="timer" id="t"></div><div class="head"><p class="word">${esc(S.word)}</p></div><h2>Qual é o verbete autêntico?</h2>`;
     const knew=S.options.length; 
-    h+=S.options.map(o=>`<button class="opt ${myVote===o.k?"sel":""}" data-k="${o.k}" ${o.mine.includes(me)?"disabled":""}>${esc(o.text)}${o.mine.includes(me)?" (a sua)":""}</button>`).join("")+waiting();
+    h+=S.options.map((o,i)=>`<button class="opt ${myVote===o.k?"sel":""}" data-k="${o.k}" ${o.mine.includes(me)?"disabled":""}><b>${i+1}</b><span>${esc(o.text)}${o.mine.includes(me)?" (o seu)":""}</span></button>`).join("")+waiting();
   }else if(S.phase==="reveal"){
-    h+=`<p class="word">${esc(S.word)}</p>`+[...S.options].sort((a,b)=>b.real-a.real).map(o=>`<div class="card" style="${o.real?"background:var(--g)":""}"><b>${esc(o.text)}</b><p class="tag">${o.real?"VERDADEIRO"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"Lorota de "+o.by.map(who).join(", ")}</p><p class="tag">${o.votes.length?"Caíram/votaram: "+o.votes.map(who).join(", "):"Ninguém votou"}</p></div>`).join("")+board();
-    h+=isHost?`<button id="next">${S.round>=S.total?"Ver o campeão":"Próxima palavra"}</button>`:"";
+    h+=`<div class="head"><p class="word">${esc(S.word)}</p></div><div>`+[...S.options].sort((a,b)=>a.real-b.real).map((o,i)=>`<div class="entry"><p>${esc(o.text)}.</p><p class="tag">${o.real?"verbete verdadeiro"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"forjado por "+o.by.map(who).join(", ")}<br>${o.votes.length?(o.real?"acertaram: ":"caíram: ")+o.votes.map(who).join(", "):"ninguém votou"}</p><span class="st ${o.real?"v":""}" style="animation-delay:${.5+i*.9}s">${o.real?"AUTÊNTICO":"FALSO"}</span></div>`).join("")+"</div>"+board();
+    h+=isHost?`<button id="next">${S.round>=S.total?"Ver o campeão":"Virar a página"}</button>`:"";
   }else{
     const top=Math.max(...S.players.map(p=>p.score));
-    h=`${icon("TROFÉU","big")}<h1>${S.players.filter(p=>p.score===top).map(p=>esc(p.name)).join(" & ")}</h1><h2>Rei da Lorota!</h2>${board()}`+(isHost?`<button id="again">Jogar de novo</button>`:"");
+    h=`${host_()}<h1>${S.players.filter(p=>p.score===top).map(p=>esc(p.name)).join(" & ")}</h1><h2>autor do ano do Dicionário da Turma</h2>${board()}`+(isHost?`<button id="again">Jogar de novo</button>`:"");
   }
-  if(isHost)h+=`<button class="alt" id="mute">${muted?"Ligar":"Desligar"} voz do anfitrião</button>`;
+  if(isHost)h+=`<button class="alt" id="mute">${muted?"Ligar":"Desligar"} voz do Doutor Verbete</button>`;
   app.innerHTML=h;
+  app.querySelectorAll(".st").forEach((e,i)=>setTimeout(()=>{if(e.isConnected)e.parentNode.scrollIntoView({behavior:"smooth",block:"center"})},500+i*900));
   const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
   const d=$("#def"); if(d){d.oninput=()=>draft=d.value;if(focused){d.focus();d.setSelectionRange(draft.length,draft.length)}}
   on("ok",()=>{if(!draft.trim())return toast("Escreve alguma coisa!");sent=true;act("answer",{text:draft});$("#ok").textContent="Enviado! (pode trocar)"});
