@@ -56,7 +56,7 @@ function connect(code,then){
     .on("broadcast",{event:"taunt"},({payload})=>toast(payload.n+": "+payload.t))
     .subscribe(st=>{if(st==="SUBSCRIBED"){connected=true;then()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){toast("Conexão falhou: "+st);fail("Erro do servidor: "+st)}});
 }
-const send=(event,payload)=>ch.send({type:"broadcast",event,payload});
+const send=(event,payload)=>solo?(event==="state"?onState(payload):event==="act"?hostAct(payload):toast(payload.n+": "+payload.t)):ch.send({type:"broadcast",event,payload});
 const act=(type,data={})=>send("act",{type,id:me,round:S&&S.round,...data});
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;$("#toasts").append(d);setTimeout(()=>d.remove(),3000);while($("#toasts").children.length>4)$("#toasts").firstChild.remove()}
 
@@ -73,7 +73,7 @@ function hostAct(a){
   }
   if(!P(a.id))return;
   if(a.type==="answer"&&H.phase==="write"&&a.round===H.round){
-    const t=String(a.text).trim().slice(0,140); if(!t)return;
+    let t=String(a.text).trim().replace(/[.!]+$/,"").slice(0,140); if(!t)return; t=t[0].toUpperCase()+t.slice(1);
     H.answers[a.id]=t; if(Object.keys(H.answers).length>=H.players.length)toVote();
   }
   if(a.type==="vote"&&H.phase==="vote"&&a.round===H.round){
@@ -111,12 +111,69 @@ function publish(){
     players:H.players.map(p=>({...p,done:H.phase==="write"?p.id in H.answers:p.id in H.votes,gain:H.gain[p.id]||0})),
     options:H.phase==="vote"?H.options.map(o=>({k:o.k,text:o.text,mine:o.by})):reveal?H.options.map(o=>({k:o.k,text:o.text,real:o.real,by:o.by,votes:Object.keys(H.votes).filter(v=>H.votes[v]===o.k)})):[],
     left:H.deadline?Math.max(0,H.deadline-Date.now()):0});
+  direct();
 }
 setInterval(()=>{
   if(isHost&&connected){ if(H.deadline&&Date.now()>H.deadline){H.phase==="write"?toVote():H.phase==="vote"&&toReveal()} publish() }
   else if(connected&&name&&(!S||S.phase==="lobby")){act("join",{name});if(!S)toast("Procurando a sala... confira o código")}
 },2000);
 setInterval(()=>{const e=$("#t");if(e)e.textContent=Math.max(0,Math.ceil((endAt-Date.now())/1000))+"s"},250);
+
+
+/* ---------- robôs: cada um decide só com o que um jogador veria ---------- */
+const ADJ="Abstruso Acendrado Açodado Adunco Anfractuoso Bisonho Canhestro Cediço Chistoso Coevo Comezinho Conspícuo Contumaz Diuturno Dissoluto Ébrio Egrégio Emérito Empedernido Escorreito Esdrúxulo Estentórico Estulto Fagueiro Famélico Fátuo Fescenino Flébil Frugal Guapo Hebdomadário Hirsuto Ignóbil Impávido Ínclito Inefável Inextricável Insofismável Iracundo Jucundo Lauto Loquaz Lúgubre Macambúzio Mendaz Nefando Néscio Nímio Ominoso Opíparo Parvo Peralta Peremptório Perfunctório Pernóstico Pífio Prolixo Quejando Ranzinza Recôndito Sáfaro Soez Sorumbático Ufano Vetusto Xexelento".split(" ");
+const kind=w=>/[aei]r$/.test(w)&&w!=="Lhaneza"?"v":ADJ.includes(w)?"a":w==="Adrede"||w==="Assaz"||w==="Debalde"?"x":"s";
+const BOTS=["Zeca","Dona Cida","Tião","Professor Nilo","Juju","Seu Osmar","Bia","Carlão","Marlene"];
+let solo=false,bots=[],stage="",muted=false;
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+function newBot(n){
+  const seen=new Set(), culture=rnd(.08,.4), taste=rnd(-1,1), chatty=rnd(.05,.25);
+  return {id:"bot-"+uid(),name:n,chatty,
+    write(word){ // inventa com o "vocabulário" dele, sem ver o que os outros escreveram
+      const all=WORDS.filter(x=>x[0]!==word&&kind(x[0])===kind(word)&&!seen.has(x[1])), x=pick(all.length?all:WORDS.filter(x=>x[0]!==word));
+      seen.add(x[1]); return x[1]},
+    choose(opts,truth){ // às vezes conhece a palavra; senão vai no palpite
+      const can=opts.filter(o=>!o.by.includes(this.id));
+      if(Math.random()<culture){const t=can.find(o=>o.real); if(t)return t.k}
+      return can.map(o=>[o.k,Math.random()*2+taste*o.text.length/60]).sort((a,b)=>b[1]-a[1])[0][0]}
+  };
+}
+const later=(ms,round,phase,f)=>setTimeout(()=>{if(H.round===round&&H.phase===phase)f()},ms);
+const botTaunt=b=>{if(Math.random()<b.chatty)toast(b.name+": "+pick(TAUNTS))};
+
+/* ---------- anfitrião robô ---------- */
+function say(lines){
+  const sp=window.speechSynthesis; if(!sp||muted)return; sp.cancel();
+  const v=sp.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));
+  lines.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";if(v)u.voice=v;u.rate=1.02;u.pitch=.8;sp.speak(u)});
+}
+function direct(){
+  const k=H.phase+H.round; if(k===stage)return; stage=k; const r=H.round, ph=H.phase;
+  let lines=[];
+  if(ph==="write"){
+    lines=[pick(["Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra."]),`Rodada ${r}. A palavra é: ${H.word[0]}.`];
+    bots.forEach(b=>later(rnd(5000,18000),r,ph,()=>{botTaunt(b);hostAct({type:"answer",id:b.id,round:r,text:b.write(H.word[0])})}));
+  }else if(ph==="vote"){
+    lines=[`Todos responderam. O que significa ${H.word[0]}?`,...H.options.map((o,i)=>`Número ${i+1}. ${o.text}.`),"Podem votar."];
+    const read=muted?0:lines.join(" ").length*70; H.deadline=Date.now()+T_VOTE*1000+read;
+    bots.forEach(b=>later(read+rnd(2000,9000),r,ph,()=>hostAct({type:"vote",id:b.id,round:r,k:b.choose(H.options,H.word[1])})));
+  }else if(ph==="reveal"){
+    const fooled=Object.values(H.votes).filter(k=>!H.options.find(o=>o.k===k).real).length;
+    lines=[`A resposta certa é: ${H.word[1]}.`,fooled?`${fooled} ${fooled>1?"caíram":"caiu"} na lorota.`:"Ninguém caiu. Que turma esperta."];
+    bots.forEach(b=>setTimeout(()=>botTaunt(b),rnd(1000,5000)));
+  }else if(ph==="end"){
+    const top=Math.max(...H.players.map(p=>p.score));
+    lines=[`Fim de jogo. Parabéns, ${H.players.filter(p=>p.score===top).map(p=>p.name).join(" e ")}!`];
+  }
+  say(lines);
+}
+function startSolo(n){
+  solo=true;host();connected=true;room="SOLO";
+  H.players.push({id:me,name,score:0});
+  bots=[...BOTS].sort(()=>Math.random()-.5).slice(0,n).map(newBot);
+  bots.forEach(b=>H.players.push({id:b.id,name:b.name,score:0}));
+  publish();
+}
 
 /* ---------- telas ---------- */
 function onState(s){
@@ -139,18 +196,20 @@ function render(){
     <input id="nm" placeholder="Seu apelido" maxlength="14" value="${esc(name)}">
     <input id="cd" placeholder="Código da sala" maxlength="4" value="${esc(inv)}" style="text-transform:uppercase">
     <button id="in">Entrar na sala</button><button class="alt" id="new">Criar sala</button></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Jogar sozinho contra robôs</b><div class="row">${[4,6,9].map(n=>`<button data-bots="${n}">${n} robôs</button>`).join("")}</div></div>
     <p class="tag">Ganhe 2 ao achar o significado verdadeiro, 1 por cada pessoa que cair na sua lorota e 3 se acertar escrevendo. De ${MIN} a ${MAX} jogadores.</p>`;
-    const go=(code,asHost)=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
+    const go=(code,asHost)=>{if(asHost)say(["Sala criada."]);name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
       $("#in").disabled=$("#new").disabled=true;if(asHost)host();connect(code,()=>act("join",{name}))};
+    app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say(["Olá, "+name+"."]);startSolo(+b.dataset.bots)});
     $("#in").onclick=()=>go($("#cd").value.trim().toUpperCase(),false);
     $("#new").onclick=()=>go(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),true);
     return;
   }
   if(!S.players.some(p=>p.id===me))return;
-  const head=S.round?`<div class="row"><b>Rodada ${S.round}/${S.total}</b><span class="sp"></span><span class="tag">Sala ${room}</span></div>`:"";
+  const head=S.round?`<div class="row"><b>Rodada ${S.round}/${S.total}</b><span class="sp"></span><span class="tag">${solo?"Contra robôs":"Sala "+room}</span></div>`:"";
   let h=head;
   if(S.phase==="lobby"){
-    h+=`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>${board()}`;
+    h+=`${icon("ROBÔ","big")}<p style="text-align:center">Seu anfitrião robô</p>`+(solo?"":`<div class="card"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>`)+board();
     h+=isHost?`<div class="row"><b>Rodadas</b>${[5,8,12].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
   }else if(S.phase==="write"){
     h+=`<div class="timer" id="t"></div><div class="card"><p class="word">${esc(S.word)}</p></div>
@@ -167,12 +226,14 @@ function render(){
     const top=Math.max(...S.players.map(p=>p.score));
     h=`${icon("TROFÉU","big")}<h1>${S.players.filter(p=>p.score===top).map(p=>esc(p.name)).join(" & ")}</h1><h2>Rei da Lorota!</h2>${board()}`+(isHost?`<button id="again">Jogar de novo</button>`:"");
   }
+  if(isHost)h+=`<button class="alt" id="mute">${muted?"Ligar":"Desligar"} voz do anfitrião</button>`;
   app.innerHTML=h;
   const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
   const d=$("#def"); if(d){d.oninput=()=>draft=d.value;if(focused){d.focus();d.setSelectionRange(draft.length,draft.length)}}
   on("ok",()=>{if(!draft.trim())return toast("Escreve alguma coisa!");sent=true;act("answer",{text:draft});$("#ok").textContent="Enviado! (pode trocar)"});
   on("start",()=>{H.players.forEach(p=>p.score=0);nextRound()});
   on("next",nextRound);
+  on("mute",()=>{muted=!muted;if(muted&&window.speechSynthesis)speechSynthesis.cancel();render()});
   on("again",()=>{H.round=0;H.phase="lobby";H.players.forEach(p=>p.score=0);H.gain={};publish()});
   on("share",()=>{const url=location.href.split("?")[0]+"?sala="+room;if(navigator.share)navigator.share({title:"Lorota!",text:"Entra na minha sala "+room,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast("Link copiado!"))});
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{H.total=+b.dataset.n;render.sig="";publish()});
