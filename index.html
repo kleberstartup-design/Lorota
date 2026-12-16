@@ -124,6 +124,14 @@ setInterval(()=>{const e=$("#t");if(e)e.textContent=Math.max(0,Math.ceil((endAt-
 const ADJ="Abstruso Acendrado Açodado Adunco Anfractuoso Bisonho Canhestro Cediço Chistoso Coevo Comezinho Conspícuo Contumaz Diuturno Dissoluto Ébrio Egrégio Emérito Empedernido Escorreito Esdrúxulo Estentórico Estulto Fagueiro Famélico Fátuo Fescenino Flébil Frugal Guapo Hebdomadário Hirsuto Ignóbil Impávido Ínclito Inefável Inextricável Insofismável Iracundo Jucundo Lauto Loquaz Lúgubre Macambúzio Mendaz Nefando Néscio Nímio Ominoso Opíparo Parvo Peralta Peremptório Perfunctório Pernóstico Pífio Prolixo Quejando Ranzinza Recôndito Sáfaro Soez Sorumbático Ufano Vetusto Xexelento".split(" ");
 const kind=w=>/[aei]r$/.test(w)&&w!=="Lhaneza"?"v":ADJ.includes(w)?"a":w==="Adrede"||w==="Assaz"||w==="Debalde"?"x":"s";
 const BOTS=["Zeca","Dona Cida","Tião","Professor Nilo","Juju","Seu Osmar","Bia","Carlão","Marlene"];
+const ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvYW9lZmVzc3JvcG94cWZheGtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDU4OTgsImV4cCI6MjExMzAyMTg5OH0.GISodt54B2tcVSlO_PvcSRVyYR5Wj9WGJUVdlI46GcA";
+const STYLE={"Zeca":"gozador de boteco, sentidos populares e inesperados","Dona Cida":"dona de casa do interior, coisas de cozinha, costura e quintal","Tião":"homem da roça, ferramentas, bichos e plantas","Professor Nilo":"erudito, verbete formal com termos técnicos","Juju":"jovem, linguagem direta e simples","Seu Osmar":"aposentado, costumes antigos e ofícios que sumiram","Bia":"estudante de biologia, anatomia e natureza","Carlão":"mecânico, peças e gestos de oficina","Marlene":"dramática, sentimentos e comportamentos"};
+async function askAI(word){ // uma chamada por rodada; cada robô recebe só a própria resposta
+  try{const r=await fetch(SB_URL+"/functions/v1/bots",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+ANON},
+      body:JSON.stringify({word:word[0],meaning:word[1],bots:bots.map(b=>({name:b.name,style:STYLE[b.name]}))}),signal:AbortSignal.timeout(20000)});
+    if(!r.ok)throw 0; return (await r.json()).fakes||{}}
+  catch(e){toast("IA ocupada: robôs no improviso");return {}}
+}
 let solo=false,bots=[],stage="",muted=false;
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 function newBot(n){
@@ -152,7 +160,9 @@ function direct(){
   let lines=[];
   if(ph==="write"){
     lines=[pick(["Atenção, mentirosos.","Preparem a cara de pau.","Lá vem palavra."]),`Rodada ${r}. A palavra é: ${H.word[0]}.`];
-    bots.forEach(b=>later(rnd(5000,18000),r,ph,()=>{botTaunt(b);hostAct({type:"answer",id:b.id,round:r,text:b.write(H.word[0])})}));
+    const word=H.word, ai=askAI(word);
+    bots.forEach(b=>later(rnd(5000,18000),r,ph,async()=>{const f=(await ai)[b.name];if(H.round!==r||H.phase!==ph)return;botTaunt(b);
+      hostAct({type:"answer",id:b.id,round:r,text:typeof f==="string"&&f.trim()?f:b.write(word[0])})}));
   }else if(ph==="vote"){
     lines=[`Todos responderam. O que significa ${H.word[0]}?`,...H.options.map((o,i)=>`Número ${i+1}. ${o.text}.`),"Podem votar."];
     const read=muted?0:lines.join(" ").length*70; H.deadline=Date.now()+T_VOTE*1000+read;
