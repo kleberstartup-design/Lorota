@@ -90,7 +90,7 @@ button.sel{background:#fff;outline:4px solid var(--y)}
 #taunts{position:fixed;bottom:64px;left:8px;right:8px;background:#1a0524f5;padding:8px;display:flex;flex-wrap:wrap;gap:8px;z-index:20;border-radius:14px}
 #fab{position:fixed;right:12px;bottom:12px;z-index:21;width:52px;min-height:52px;height:52px;border-radius:50%;padding:0;font-size:24px}
 #taunts button{width:auto;flex:none;font:700 14px Nunito;min-height:44px;background:#fff3;color:#fff;box-shadow:none;border:1.5px solid #fff6}
-#toasts{position:fixed;left:0;right:0;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
+#toasts{position:fixed;left:0;right:0;top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
 .toast{background:#000c;color:#fff;padding:9px 14px;border-radius:12px;font:700 14px Nunito;max-width:92%}
 .conf{position:fixed;top:-12px;width:8px;height:14px;z-index:40;animation:cai 2.6s linear forwards;pointer-events:none}
 @keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
@@ -106,7 +106,7 @@ const SB_URL="https://boaoefessropoxqfaxkr.supabase.co", SB_KEY="sb_publishable_
 const WORDS=[["Abantesma", "Fantasma, assombração"], ["Abstruso", "Difícil de entender, obscuro"], ["Acendrado", "Purificado, apurado"], ["Acepipe", "Petisco saboroso"], ["Açodado", "Apressado, precipitado"], ["Adejar", "Bater as asas, voejar"], ["Adrede", "De propósito, previamente"], ["Adunco", "Curvado como um gancho"], ["Alcândora", "Poleiro onde pousa o falcão"], ["Alcunha", "Apelido"], ["Algaravia", "Linguagem confusa, difícil de entender"], ["Algibeira", "Bolso da roupa"], ["Almocreve", "Homem que conduz bestas de carga"], ["Alvíssaras", "Recompensa a quem traz boas notícias"], ["Amanuense", "Funcionário que copiava textos à mão"], ["Ambages", "Rodeios, evasivas"], ["Anacoreta", "Pessoa que vive isolada, em retiro"], ["Anfractuoso", "Cheio de saliências, voltas e irregularidades"], ["Apaniguado", "Protegido, favorecido por alguém"], ["Apedeuta", "Pessoa sem instrução, ignorante"], ["Apoquentar", "Aborrecer, importunar"], ["Arrebol", "Vermelhidão do céu ao nascer ou pôr do sol"], ["Arroubo", "Êxtase, manifestação súbita de entusiasmo"], ["Assaz", "Bastante, suficientemente"], ["Atavio", "Enfeite, adorno"], ["Azáfama", "Grande pressa e agitação no trabalho"], ["Balbúrdia", "Desordem barulhenta"], ["Barregã", "Concubina, amante"], ["Basbaque", "Pessoa que se espanta com tudo"], ["Beletrista", "Quem cultiva as belas-letras"], ["Beócio", "Pessoa ignorante, boçal"], ["Bazófia", "Vaidade exagerada, fanfarronice"], ["Bisonho", "Inexperiente, acanhado"], ["Bonomia", "Bondade simples no jeito de ser"], ["Borborigmo", "Ronco da barriga causado por gases"], ["Bródio", "Banquete alegre, comilança"], ["Cafua", "Esconderijo escuro e miserável"], ["Calaceiro", "Vadio, preguiçoso"], ["Canhestro", "Desajeitado"], ["Caterva", "Bando de desordeiros"], ["Cediço", "Muito sabido, antiquado"], ["Chalaça", "Gracejo, zombaria"], ["Chistoso", "Engraçado, espirituoso"], ["Cizânia", "Discórdia"], ["Coevo", "Da mesma época"], ["Comezinho", "Simples, trivial"], ["Concupiscência", "Desejo intenso de bens e prazeres"], ["Conspícuo", "Notável, que chama atenção"], ["Contumaz", "Teimoso, que insiste no erro"], ["Coruscar", "Brilhar, faiscar"], ["Cotejo", "Comparação"], ["Debalde", "Em vão"], ["Defenestrar", "Jogar alguém ou algo pela janela"], ["Delíquio", "Desmaio"], ["Denodo", "Coragem, ousadia"], ["Derrocar", "Derrubar, demolir"], ["Desídia", "Preguiça, desleixo"], ["Diatribe", "Crítica violenta"], ["Diuturno", "Que dura muito tempo"], ["Dissoluto", "De costumes devassos"], ["Ébrio", "Bêbado"], ["Egrégio", "Ilustre, admirável"], ["Elidir", "Eliminar, suprimir"], ["Emérito", "Aposentado que mantém o título; muito competente"], ["Empedernido", "Endurecido, insensível"], ["Encômio", "Elogio"], ["Engodo", "Isca, artifício para enganar"], ["Ergástulo", "Cárcere, prisão"], ["Escorreito", "Correto, sem defeito"], ["Esdrúxulo", "Esquisito, extravagante"], ["Estentórico", "Diz-se da voz muito forte"], ["Estroina", "Pessoa extravagante e gastadora"], ["Estulto", "Tolo"], ["Exórdio", "Começo de um discurso"], ["Facúndia", "Facilidade para falar, eloquência"], ["Fagueiro", "Carinhoso, agradável"], ["Famélico", "Faminto"], ["Fátuo", "Presunçoso e tolo"], ["Fescenino", "Obsceno, licencioso"], ["Filáucia", "Amor-próprio exagerado, presunção"], ["Flébil", "Choroso, lacrimoso"], ["Frugal", "Moderado na comida, simples"], ["Fuzarca", "Farra, folia"], ["Gáudio", "Grande alegria"], ["Grei", "Rebanho; grupo de pessoas"], ["Guapo", "Bonito; corajoso"], ["Hebdomadário", "Semanal"], ["Hirsuto", "De pelos duros e eriçados"], ["Histrião", "Palhaço, comediante ridículo"], ["Idiossincrasia", "Jeito próprio de reagir de cada pessoa"], ["Ignóbil", "Desprezível, vil"], ["Impávido", "Destemido"], ["Ínclito", "Ilustre, célebre"], ["Incúria", "Falta de cuidado"], ["Inefável", "Que não se pode expressar em palavras"], ["Inextricável", "Que não se pode desembaraçar"], ["Insofismável", "Indiscutível"], ["Iracundo", "Propenso à ira"], ["Jaez", "Tipo, qualidade; também arreio de cavalo"], ["Jucundo", "Alegre, agradável"], ["Lábaro", "Estandarte, bandeira"], ["Lauto", "Farto, abundante"], ["Lhaneza", "Franqueza amável, simplicidade no trato"], ["Loquaz", "Falador"], ["Lúgubre", "Fúnebre, sombrio"], ["Macambúzio", "Tristonho, calado"], ["Mendaz", "Mentiroso"], ["Mequetrefe", "Sujeito intrometido e sem importância"], ["Mixórdia", "Mistura confusa"], ["Modorra", "Sonolência, moleza"], ["Mormaço", "Tempo quente, úmido e abafado"], ["Nababo", "Homem muito rico que vive no luxo"], ["Nefando", "Abominável"], ["Néscio", "Ignorante, tolo"], ["Nímio", "Excessivo"], ["Obnubilar", "Obscurecer, turvar o pensamento"], ["Ominoso", "Que anuncia desgraça"], ["Opíparo", "Farto e luxuoso, falando de refeição"], ["Ósculo", "Beijo"], ["Pachorra", "Lentidão, calma excessiva"], ["Paladino", "Defensor corajoso de uma causa"], ["Panaceia", "Remédio para todos os males"], ["Parvo", "Bobo, tolo"], ["Peralta", "Travesso"], ["Peremptório", "Decisivo, que não admite contestação"], ["Perfunctório", "Superficial, feito por obrigação"], ["Pernóstico", "Pedante, que fala difícil para aparecer"], ["Pífio", "Insignificante, sem valor"], ["Pletora", "Excesso, superabundância"], ["Prolixo", "Que usa palavras demais"], ["Pundonor", "Sentimento de honra e brio"], ["Quejando", "Semelhante, do mesmo tipo"], ["Quimera", "Fantasia impossível"], ["Ranzinza", "Mal-humorado e teimoso"], ["Rebotalho", "Resto sem valor, refugo"], ["Recôndito", "Escondido, íntimo"], ["Refestelar", "Acomodar-se com todo o conforto"], ["Sáfaro", "Estéril, que nada produz"], ["Salamaleque", "Cumprimento exagerado"], ["Sevandija", "Parasita; pessoa que vive à custa dos outros"], ["Sicofanta", "Delator, caluniador"], ["Soez", "Vulgar, grosseiro"], ["Solércia", "Astúcia, esperteza"], ["Sorumbático", "Triste, sombrio"], ["Súcia", "Bando de malandros"], ["Tergiversar", "Usar de rodeios e desculpas para fugir do assunto"], ["Tertúlia", "Reunião de amigos para conversar sobre arte e letras"], ["Ufano", "Orgulhoso, vaidoso"], ["Vetusto", "Muito antigo"], ["Vicissitude", "Mudança, revés da vida"], ["Vilipendiar", "Desprezar, humilhar"], ["Vitupério", "Insulto, ofensa"], ["Xexelento", "Ordinário, malcuidado"], ["Ziguezira", "Mal-estar ou doença indefinida"], ["Zoeira", "Barulheira, bagunça"]];
 const TAUNTS=["Confia no pai!","Essa eu li no dicionário","Caiu igual um patinho","Minha vó fala isso","Chora não, bebê","Esse é fiado até a casa 24","Tropeçou na própria língua!","Até o Wi-Fi acreditou em mim","Cuidado com a banana!","Vou te dar um trovão!","Isso aí não passa na inspeção","No meu tempo isso era golpe"];
 const Q=new URLSearchParams(location.search);
-const MIN=Q.has("teste")?2:5, MAX=10, T_WRITE=90, T_VOTE=60, LEN=24, T_CARD=40;
+const MIN=Q.has("teste")?2:5, MAX=10, T_WRITE=75, T_VOTE=45, LEN=24, T_CARD=25;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const tab=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -117,26 +117,25 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ch,isHost=false,H=null,S=null,room="",name=store("nome")||"",myAv=store("av")??0,draft="",myVote=null,sent=false,endAt=0,key="",connected=false;
 
 /* ---------- tabuleiro: casas especiais ---------- */
-const TILE=Array.from({length:LEN+1},(_,i)=>i===0?"start":i===LEN?"end":[4,10,16,21].includes(i)?"bonus":[6,12,18,23].includes(i)?"hole":[2,8,14,19].includes(i)?"gift":"n");
-const TILEINFO={bonus:["2b50","+3"],hole:["1f573","−2"],gift:["1f381","carta"],end:["1f3c6",""],start:["1f3c1",""]};
+const TILE=Array.from({length:LEN+1},(_,i)=>i===0?"start":i===LEN?"end":[5,11,17,21].includes(i)?"bonus":[7,13,19,22].includes(i)?"hole":"n");
+const TILEINFO={bonus:["2b50","+2"],hole:["1f573","−2"],end:["1f3c6",""],start:["1f3c1",""]};
 const E=c=>`<img src="e/${c}.svg" alt="">`;
 const CARDS={
   banana:{e:"1f34c",n:"Casca de banana",d:"Alguém escorrega e volta 3 casas",t:1},
   trovao:{e:"26a1",n:"Trovão no líder",d:"Quem está na frente volta 3 casas",t:0},
-  troca:{e:"1f504",n:"Troca-troca",d:"Troca de lugar com alguém (no máx. 6 casas)",t:1},
   ladrao:{e:"1f977",n:"Ladrão de casas",d:"Rouba 2 casas de alguém",t:1},
   escudo:{e:"1f6e1",n:"Escudo",d:"Bloqueia a próxima pegadinha em você",t:0},
   foguete:{e:"1f680",n:"Foguete",d:"Você avança 3 casas",t:0}
 };
-const DECK=["banana","trovao","troca","ladrao","escudo","escudo","foguete"];
-const MULT=t=>t<=6?2:t<=8?1.5:1, capOf=t=>Math.round(4*MULT(t)), RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const DECK=["banana","banana","trovao","ladrao","escudo","foguete"];
+const isBot=id=>String(id).startsWith("bot-"), RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 function connect(code,then){
   const fail=why=>{if(connected)return;$("#app").innerHTML=`<div class="panel"><h2>Não conectou</h2><p>${esc(why)}</p></div><button onclick="location.reload()">Tentar de novo</button>`};
   setTimeout(()=>fail("O servidor não respondeu em 10 segundos."),10000);
   window.onerror=m=>fail(String(m));
   if(!window.supabase)return fail("A biblioteca de conexão não carregou.");
-  room=code;
+  room=code;tab("room",code);
   ch=window.supabase.createClient(SB_URL,SB_KEY).channel("lorota-"+code,{config:{broadcast:{self:true}}});
   ch.on("broadcast",{event:"act"},({payload})=>{if(isHost)hostAct(payload)})
     .on("broadcast",{event:"state"},({payload})=>onState(payload))
@@ -171,7 +170,7 @@ function host(){
 const P=id=>H.players.find(p=>p.id===id);
 function freeAv(w){const used=H.players.map(p=>p.av);if(w!==9&&!used.includes(w))return w;return [10,11,12,13,14,15,0,1,2,3,4,5,6,7,8].find(i=>!used.includes(i))??w}
 const pickc=()=>DECK[Math.random()*DECK.length|0];
-function grant(p,why){if(p.cards.length>=3)return;p.cards.push(pickc());(H.got[p.id]=H.got[p.id]||[]).push(why)}
+function grant(p,why){if(p.cards.length>=2)return;p.cards.push(pickc());(H.got[p.id]=H.got[p.id]||[]).push(why)}
 function hostAct(a){
   if(a.type==="join"){ if(!/^[\w-]{1,12}$/.test(String(a.id)))return;
     if(!P(a.id)){ if(H.players.length>=MAX&&H.phase==="lobby"&&bots.length){const b=bots.pop();H.players=H.players.filter(p=>p.id!==b.id)} if(H.players.length>=MAX||H.phase!=="lobby"){send("state",{deny:a.id,full:H.players.length>=MAX});return}
@@ -193,7 +192,13 @@ function hostAct(a){
     else{const c=CARDS[a.c];if(!c||!p.cards.includes(a.c))return;if(c.t&&(!P(a.t)||a.t===a.id))return;H.plays[a.id]={c:a.c,t:a.t}}
     if(H.players.every(p=>!p.cards.length||p.id in H.plays))toHit();
   }
-  publish();
+  rush();publish();
+}
+function rush(){
+  const key=H.phase+H.round; if(!H.deadline||H.rushed===key)return;
+  const hs=H.players.filter(p=>!isBot(p.id)); if(hs.length<3)return;
+  const done=hs.filter(p=>H.phase==="write"?p.id in H.answers:H.phase==="vote"?p.id in H.votes:H.phase==="card"?(!p.cards.length||p.id in H.plays):true).length;
+  if(done>=Math.ceil(hs.length*.6)&&done<hs.length){H.rushed=key;H.deadline=Math.min(H.deadline,Date.now()+20000)}
 }
 const leader=(ex)=>{const l=H.players.filter(p=>p.id!==ex);const m=Math.max(...l.map(p=>p.pos));return l.filter(p=>p.pos===m)};
 function over(){return H.players.some(p=>p.pos>=LEN)}
@@ -216,14 +221,14 @@ function toVote(){
 function toReveal(){
   const add=(id,n)=>{const p=P(id);if(p){p.score+=n;H.gain[id]=(H.gain[id]||0)+n}};
   const fooled=new Set();
-  for(const[voter,k]of Object.entries(H.votes)){const o=H.options.find(o=>o.k===k); if(o.real)add(voter,3); else{o.by.forEach(id=>add(id,1));fooled.add(voter)}}
+  for(const[voter,k]of Object.entries(H.votes)){const o=H.options.find(o=>o.k===k); if(o.real)add(voter,3); else{o.by.forEach(id=>add(id,2));fooled.add(voter)}}
   H.options.filter(o=>o.real).forEach(o=>o.by.forEach(id=>add(id,4)));
   H.got={};H.mv={};
   for(const p of H.players){
-    const steps=Math.min(Math.round((H.gain[p.id]||0)*MULT(H.total)),capOf(H.total)), from=p.pos, to=Math.min(LEN,from+steps); let fin=to; const tile=TILE[to];
-    if(to<LEN){ if(tile==="bonus")fin=Math.min(LEN,to+3); else if(tile==="hole")fin=Math.max(0,to-2); else if(tile==="gift")grant(p,"casa presente") }
+    const steps=Math.min(H.gain[p.id]||0,6), from=p.pos, to=Math.min(LEN,from+steps); let fin=to; const tile=TILE[to];
+    if(to<LEN){ if(tile==="bonus")fin=Math.min(LEN,to+2); else if(tile==="hole")fin=Math.max(0,to-2) }
     p.pos=fin; H.mv[p.id]={from,to,fin,tile:to<LEN?tile:"end"};
-    if(fooled.has(p.id))grant(p,"caiu na lorota"); else if(!(H.gain[p.id]>0)&&p.id in H.answers)grant(p,"zerou");
+    if(fooled.has(p.id))grant(p,"caiu na lorota");
   }
   H.fooled=[...fooled];
   H.phase="reveal";H.deadline=0;
@@ -264,6 +269,7 @@ function toHit(){
 }
 function publish(){
   const reveal=H.phase==="reveal";
+  if(isHost&&!solo&&room){try{tab("H",JSON.stringify(H))}catch(e){}}
   send("state",{phase:H.phase,round:H.round,total:H.total,word:H.word&&H.word[0],fill:H.fill||0,
     players:H.players.map(p=>({id:p.id,name:p.name,av:p.av,score:p.score,pos:p.pos,cards:p.cards,shield:p.shield,
       done:H.phase==="write"?p.id in H.answers:H.phase==="card"?(!p.cards.length||p.id in H.plays):p.id in H.votes,gain:H.gain[p.id]||0})),
@@ -276,7 +282,7 @@ setInterval(()=>{
   if(isHost&&connected){ if(H.deadline&&Date.now()>H.deadline){H.phase==="write"?toVote():H.phase==="vote"?toReveal():H.phase==="card"&&toHit()} publish() }
   else if(connected&&name&&(!S||S.phase==="lobby")){act("join",{name,av:myAv});if(!S)toast("Procurando a sala... confira o código")}
 },2000);
-setInterval(()=>{if(S&&!isHost&&!solo&&Date.now()-lastAt>12000&&!$("#lost")){document.body.insertAdjacentHTML("afterbegin",`<div id="lost" class="panel" style="position:fixed;top:8px;left:8px;right:8px;z-index:60;text-align:center">Sem sinal do anfitrião. Se ele fechou o jogo, a partida acabou. <button class="alt" onclick="location.reload()">Sair</button></div>`)}if(lastAt&&Date.now()-lastAt<12000&&$("#lost"))$("#lost").remove()},3000);
+setInterval(()=>{if(S&&!isHost&&!solo&&Date.now()-lastAt>12000&&!$("#lost")){document.body.insertAdjacentHTML("afterbegin",`<div id="lost" class="panel" style="position:fixed;top:8px;left:8px;right:8px;z-index:60;text-align:center">Sem sinal do anfitrião. Se ele fechou o jogo, a partida acabou. <button class="alt" onclick="tab('room','');tab('role','');location.reload()">Sair</button></div>`)}if(lastAt&&Date.now()-lastAt<12000&&$("#lost"))$("#lost").remove()},3000);
 setInterval(()=>{const e=$("#t");if(e)e.textContent=Math.max(0,Math.ceil((endAt-Date.now())/1000))+"s"},250);
 
 /* ---------- robôs ---------- */
@@ -306,12 +312,10 @@ function newBot(n){
       const rev=H.by[p.id]&&P(H.by[p.id]), tgt=()=>rev&&Math.random()<.6?rev:ahead.length?pick(ahead):pick(others);
       const has=c=>hand.includes(c);
       if(has("trovao")&&L&&(L.pos-p.pos>=2||Math.random()<.3))return{c:"trovao"};
-      if(has("troca")&&L&&L.pos-p.pos>=6)return{c:"troca",t:L.id};
       if(has("ladrao")){const t=tgt();if(t.pos>=2)return{c:"ladrao",t:t.id}}
       if(has("banana")){const t=tgt();return{c:"banana",t:t.id}}
       if(has("escudo")&&!p.shield&&(p.pos>=L.pos||Math.random()<.5))return{c:"escudo"};
       if(has("foguete"))return{c:"foguete"};
-      if(has("troca")){const t=pick(ahead.length?ahead:others);return{c:"troca",t:t.id}}
       return null}
   };
 }
@@ -359,17 +363,17 @@ function direct(){
       hostAct({type:"answer",id:b.id,round:r,text:typeof f==="string"&&f.trim()?f:b.write(word[0])})}));
   }else if(ph==="vote"){
     const q=zoeira?pick(ZOA.voto):["Todos responderam.",w=>`O que significa ${w}?`];
-    lines=[q[0],q[1](H.word[0]),...H.options.flatMap((o,i)=>[`Número ${i+1}.`,`${o.text}.`]),"Podem votar."];
-    const read=muted?0:lines.join(" ").length*70; H.deadline=Date.now()+T_VOTE*1000+read;
-    if(zoeira)later(read+(T_VOTE-25)*1000,r,ph,()=>say([pick(ZOA.pressaVoto)]));
-    bots.forEach(b=>later(read+rnd(2000,9000),r,ph,()=>hostAct({type:"vote",id:b.id,round:r,k:b.choose(H.options)})));
+    lines=[q[0],q[1](H.word[0]),"Leiam as opções na tela e votem."];
+    H.deadline=Date.now()+T_VOTE*1000;
+    if(zoeira)later((T_VOTE-20)*1000,r,ph,()=>say([pick(ZOA.pressaVoto)]));
+    bots.forEach(b=>later(rnd(3000,12000),r,ph,()=>hostAct({type:"vote",id:b.id,round:r,k:b.choose(H.options)})));
   }else if(ph==="reveal"){
     const fooled=Object.values(H.votes).filter(k=>!H.options.find(o=>o.k===k).real).length;
     lines=[`A resposta certa é: ${H.word[1]}.`,fooled?`${fooled} ${fooled>1?"caíram":"caiu"} na lorota.`:(zoeira?pick(ZOA.esperto):"Ninguém caiu. Que turma esperta.")];
     if(zoeira&&fooled)lines.push(pick(ZOA.caiu),ZOA.risada);
     bots.forEach(b=>setTimeout(()=>botTaunt(b),rnd(1000,5000)));
   }else if(ph==="card"){
-    bots.forEach(b=>later(rnd(2500,12000),r,ph,()=>{const pl=b.play();hostAct(pl?{type:"card",id:b.id,round:r,c:pl.c,t:pl.t}:{type:"card",id:b.id,round:r,c:null})}));
+    bots.forEach(b=>later(rnd(2000,8000),r,ph,()=>{const pl=b.play();hostAct(pl?{type:"card",id:b.id,round:r,c:pl.c,t:pl.t}:{type:"card",id:b.id,round:r,c:null})}));
   }else if(ph==="hit"){
     if(zoeira&&H.hit.some(e=>e.c==="banana"&&!e.blocked))setTimeout(()=>sayClip("Caiu feito um pato, seu Zé ruela!"),1500);
   }else if(ph==="end"){
@@ -442,10 +446,9 @@ async function animReveal(k){
   let fx=false;
   S.players.forEach(p=>{const m=mv[p.id];if(m&&m.fin!==m.to){BD.shown[p.id]=m.fin;fx=true;setMood(p.id,m.tile==="hole"?"s":"r");toastTile(p,m)}});
   if(fx){layoutPawns();const t=Object.values(mv).map(m=>m.tile);t.includes("hole")?SFX.hole():SFX.bonus()}
-  S.players.forEach(p=>{const m=mv[p.id];if(m&&m.tile==="gift"){SFX.gift();toast(p.name+" abriu o presente: dentro tinha uma maldade nova!")}});
   S.players.forEach(p=>{if(!(p.id in mv)||!fx)return});
 }
-function toastTile(p,m){toast(m.tile==="bonus"?pick([`${p.name} pegou a estrela e já está se achando. (+3)`,`Brilhou! ${p.name} ganhou 3 casas de graça.`]):pick([`${p.name} caiu no buraco: coisa de quem anda olhando o celular. (−2)`,`Plof! ${p.name} sumiu no buraco. (−2)`]))}
+function toastTile(p,m){toast(m.tile==="bonus"?pick([`${p.name} pegou a estrela e já está se achando. (+2)`,`Brilhou! ${p.name} ganhou 2 casas de graça.`]):pick([`${p.name} caiu no buraco: coisa de quem anda olhando o celular. (−2)`,`Plof! ${p.name} sumiu no buraco. (−2)`]))}
 async function animHit(k){
   if(animKey===k)return;animKey=k;
   S.players.forEach(p=>{const prev=prevPos[p.id];BD.shown[p.id]=prev==null?p.pos:prev});layoutPawns();
@@ -486,7 +489,7 @@ function confetti(){if(RM)return;for(let i=0;i<90;i++){const c=document.createEl
 let prevPos={},lastSeen={};
 let lastAt=0;
 function onState(s){lastAt=Date.now();
-  if(s.deny){if(s.deny===me){alert(s.full?"Sala cheia (máx. 10).":"A partida já começou.");location.reload()}return}
+  if(s.deny){if(s.deny===me){tab("room","");tab("role","");alert(s.full?"Sala cheia (máx. 10).":"A partida já começou.");location.reload()}return}
   if(S)S.players.forEach(p=>lastSeen[p.id]=p.pos);
   const k=s.phase+s.round; if(k!==key){prevPos={...lastSeen};key=k;try{scrollTo(0,0)}catch(e){}draft="";myVote=null;sent=false;pickCard=null;pickT=null}
   S=s;endAt=Date.now()+s.left;
@@ -499,8 +502,9 @@ const who=id=>esc((S.players.find(p=>p.id===id)||{}).name||"?");
 const byId=id=>S.players.find(p=>p.id===id);
 const HOST={av:9};
 const hostBox=txt=>`<div class="host">${ava(HOST,"n")}<div class="bubble">${txt}</div></div>`;
-const chips=()=>`<div class="chips">${[...S.players].sort((a,b)=>b.pos-a.pos).map(p=>`<div class="chip ${p.id===me?"me":""}">${ava(p)}<b>${esc(p.name)}</b><br><i>casa ${p.pos}</i>${p.shield?" 🛡":""}${p.id===me&&p.cards.length?`<br>${p.cards.length} carta${p.cards.length>1?"s":""}`:""}</div>`).join("")}</div>`;
-const legend=()=>`<div class="legend"><span>${E("2b50")} estrela +3</span><span>${E("1f573")} buraco −2</span><span>${E("1f381")} presente = carta</span><span>${E("1f3c6")} chegada</span></div>`;
+const chips=()=>`<div class="chips">${[...S.players].sort((a,b)=>b.pos-a.pos).map(p=>`<div class="chip ${p.id===me?"me":""}">${ava(p)}<b>${esc(p.name)}</b>${isBot(p.id)?"<br><small class=tag>robô</small>":""}<br><i>casa ${p.pos}</i>${p.shield?" 🛡":""}${p.id===me&&p.cards.length?`<br>${p.cards.length} carta${p.cards.length>1?"s":""}`:""}</div>`).join("")}</div>`;
+const legend=()=>`<div class="legend"><span>${E("2b50")} estrela +2</span><span>${E("1f573")} buraco −2</span><span>${E("1f3c6")} chegada (casa 24)</span></div>`;
+const nm=p=>esc(p.name)+(isBot(p.id)?` <small class="tag">(robô)</small>`:"");
 const waiting=()=>`<div class="crowd">${S.players.map(p=>ava(p,"n",p.done?"ok":"off")).join("")}</div>`;
 function render(){
   const app=$("#app"); $("#fab").hidden=!S; if(!S)$("#taunts").hidden=true;
@@ -515,12 +519,12 @@ function render(){
     <button id="in">Entrar na sala</button><button class="alt" id="new">Criar sala</button></div>
     <div class="panel" style="display:flex;flex-direction:column;gap:10px"><b>Jogar sozinho contra robôs</b><div class="row">${[4,6,9].map(n=>`<button data-bots="${n}">${n} robôs</button>`).join("")}</div></div>
     <button class="alt" data-zoa>${zoaLabel()}</button>
-    <details class="how" open><summary>Como jogar</summary><ol style="padding-left:20px"><li>Aparece uma palavra esquisita. <b>Todo mundo inventa um significado falso.</b></li><li>Depois todos <b>votam no significado verdadeiro</b>, que está misturado entre as mentiras.</li><li>Acertou: <b>3 pontos</b>. Enganou alguém: <b>1 ponto por vítima</b>. Pontos viram <b>casas</b> no tabuleiro.</li><li>Quem caiu na lorota ou zerou ganha uma <b>carta de pegadinha</b> para derrubar os outros (banana, trovão, ladrão...).</li><li>Primeiro a chegar na casa 24 vence, ou quem estiver na frente no fim das rodadas. De ${MIN} a ${MAX} jogadores.</li></ol></details>
+    <details class="how" open><summary>Como jogar</summary><ol style="padding-left:20px"><li>Aparece uma palavra esquisita. <b>Todo mundo inventa um significado falso.</b></li><li>Depois todos <b>votam no significado verdadeiro</b>, que está misturado entre as mentiras.</li><li>Acertou: anda <b>3 casas</b>. Cada pessoa que caiu na sua lorota: anda <b>2 casas</b> (máximo 6 por rodada).</li><li>Quem <b>caiu na lorota</b> ganha uma <b>carta de pegadinha</b> (máx. 2 na mão) para se vingar: banana, trovão, ladrão, escudo ou foguete.</li><li>Estrela: +2 casas. Buraco: −2 casas.</li><li>Quem chegar na casa 24 vence na hora (depois das pegadinhas). Senão, vence quem estiver mais na frente no fim das rodadas; desempate por pontos. De ${MIN} a ${MAX} jogadores.</li></ol></details>
     <p class="tag">Personagens: Big Smile (DiceBear, CC BY 4.0). Ícones: Twemoji (CC BY 4.0). Voz: Otávio, modelo Phonon da Gradium (CC BY-NC 4.0, uso não comercial).</p>`;
     bindZoa();
     app.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{myAv=+b.dataset.av;store("av",myAv);app.querySelectorAll(".picker .ava").forEach(x=>x.classList.toggle("me",x===b))});
     const go=(code,asHost)=>{if(asHost)say(["Sala criada."]);name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");if(code.length!==4)return toast("Código tem 4 letras");store("nome",name);
-      $("#in").disabled=$("#new").disabled=true;if(asHost)host();connect(code,()=>act("join",{name,av:myAv}))};
+      $("#in").disabled=$("#new").disabled=true;tab("role",asHost?"host":"guest");if(asHost)host();connect(code,()=>act("join",{name,av:myAv}))};
     app.querySelectorAll("[data-bots]").forEach(b=>b.onclick=()=>{name=$("#nm").value.trim();if(!name)return toast("Põe um apelido!");store("nome",name);say([zoeira?pick(ZOA.ola):"Olá. Aqui é o Doutor Verbete."]);startSolo(+b.dataset.bots)});
     $("#in").onclick=()=>go($("#cd").value.trim().toUpperCase(),false);
     $("#new").onclick=()=>go(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),true);
@@ -532,7 +536,7 @@ function render(){
   if(S.phase==="lobby"){
     h+=hostBox("Bem-vindos ao tabuleiro! Quem chegar primeiro na CHEGADA leva a taça.")+(solo?"":`<div class="panel"><p style="text-align:center">Código da sala</p><p class="word">${room}</p></div><button class="alt" id="share">Convidar a galera</button>`)+`<div class="crowd">${S.players.map(p=>ava(p)).join("")}</div>`;
     if(isHost&&!solo)h+=`<b>Completar a sala com robôs</b><div class="row">${[0,5,7,10].map(n=>`<button data-fill="${n}" class="${(H.fill||0)===n?"sel":""}">${n?"até "+n:"não"}</button>`).join("")}</div>`;
-    h+=isHost?`<div class="row"><b>Rodadas</b>${[6,8,12].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
+    h+=isHost?`<div class="row"><b>Rodadas</b>${[6,8,10].map(n=>`<button data-n="${n}" class="${H.total===n?"sel":""}">${n}</button>`).join("")}</div><button id="start" ${S.players.length<MIN?"disabled":""}>${S.players.length<MIN?`Faltam ${MIN-S.players.length} jogadores`:"Começar!"}</button>`:`<p style="text-align:center">Esperando o dono da sala começar...</p>`;
   }else if(S.phase==="write"){
     h+=`<div class="timer" id="t"></div><div class="panel"><p class="word">${esc(S.word)}</p></div>
     <textarea id="def" rows="3" maxlength="140" placeholder="Invente um significado com cara de dicionário...">${esc(draft)}</textarea>
@@ -543,18 +547,20 @@ function render(){
     h+=S.options.map((o,i)=>`<button class="opt ${myVote===o.k?"sel":""}" data-k="${esc(o.k)}" ${o.mine.includes(me)?"disabled":""}><b>${i+1}</b><span>${esc(o.text)}${o.mine.includes(me)?" (a sua)":""}</span></button>`).join("")+waiting();
   }else if(S.phase==="reveal"){
     h+=`<div id="bslot"></div>${legend()}`;
-    h+=`<div class="panel"><b>Casas andadas</b>${[...S.players].sort((a,b)=>((S.mv[b.id]||{}).to-(S.mv[b.id]||{}).from)-((S.mv[a.id]||{}).to-(S.mv[a.id]||{}).from)).map(p=>{const m=S.mv[p.id]||{from:0,to:0,fin:0};const g=S.got[p.id]||[];const ex=m.fin-m.to;return `<div class="row" style="padding:3px 0">${ava(p,p.gain>=3?"r":p.gain?"n":"s")}<b>${esc(p.name)}</b><span class="sp"></span><span class="tag">${g.length?"ganhou carta ("+g.join(", ")+")":""}${ex?" "+(ex>0?"estrela +"+ex:"buraco "+ex):""}</span><b>+${m.to-m.from}</b></div>`}).join("")}</div>`;
-    h+=isHost?`<button id="next">Hora das pegadinhas</button>`:`<p class="tag" style="text-align:center">O anfitrião vai chamar as pegadinhas...</p>`;
+    h+=`<div class="panel"><b>Casas andadas</b>${[...S.players].sort((a,b)=>((S.mv[b.id]||{}).to-(S.mv[b.id]||{}).from)-((S.mv[a.id]||{}).to-(S.mv[a.id]||{}).from)).map(p=>{const m=S.mv[p.id]||{from:0,to:0,fin:0};const g=S.got[p.id]||[];const ex=m.fin-m.to;return `<div class="row" style="padding:3px 0">${ava(p,p.gain>=3?"r":p.gain?"n":"s")}<b>${nm(p)}</b><span class="sp"></span><span class="tag">${g.length?"caiu na lorota: ganhou carta":""}${ex?" "+(ex>0?"estrela +"+ex+" incluída":"buraco "+ex+" incluído"):""}</span><b>${m.fin-m.from>=0?"+":""}${m.fin-m.from}</b></div>`}).join("")}</div>`;
+    h+=isHost?`<button id="next">${S.players.some(p=>p.cards.length)?"Hora das pegadinhas":(S.round>=S.total||S.players.some(p=>p.pos>=LEN))?"Ver o campeão":"Próxima rodada"}</button>`:`<p class="tag" style="text-align:center">O anfitrião vai chamar as pegadinhas...</p>`;
     h+=`<div class="panel" style="padding:6px 14px"><p class="word" style="font-size:32px">${esc(S.word)}</p></div>`;
-    h+=[...S.options].sort((a,b)=>a.real-b.real).map((o,i)=>`<div class="entry ${o.real?"real":""}"><p>${esc(o.text)}.</p><p class="tag">${o.real?"verbete verdadeiro"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"forjado por "+o.by.map(who).join(", ")}</p><div class="faces">${o.votes.map(v=>{const p=byId(v);return p?ava(p,o.real?"r":"s"):""}).join("")}</div><span class="stamp ${o.real?"v":""}" style="animation-delay:${.4+i*.6}s">${o.real?"AUTÊNTICO":"FALSO"}</span></div>`).join("");
+    const ent=(o,i)=>`<div class="entry ${o.real?"real":""}"><p>${esc(o.text)}.</p><p class="tag">${o.real?"verbete verdadeiro"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"forjado por "+o.by.map(who).join(", ")}</p><div class="faces">${o.votes.map(v=>{const p=byId(v);return p?ava(p,o.real?"r":"s"):""}).join("")}</div><span class="stamp ${o.real?"v":""}" style="animation-delay:${.4+Math.min(i,6)*.4}s">${o.real?"AUTÊNTICO":"FALSO"}</span></div>`;
+    const srt=[...S.options].sort((a,b)=>a.real-b.real), hot=srt.filter(o=>o.real||o.votes.length), cold=srt.filter(o=>!o.real&&!o.votes.length);
+    h+=hot.map(ent).join("")+(cold.length?`<details><summary class="tag">Mentiras que ninguém comprou (${cold.length})</summary>${cold.map(ent).join("")}</details>`:"");
   }else if(S.phase==="card"){
     h+=`<div class="timer" id="t"></div><div id="bslot"></div>${legend()}`;
-    if(!mine.cards.length)h+=hostBox("Mão vazia! Caia na lorota de alguém ou zere a rodada que o carma te dá uma carta.");
+    if(!mine.cards.length)h+=hostBox("Sem cartas. Caiu na lorota de alguém? Aí você ganha uma pegadinha.");
     else if(mine.done)h+=hostBox("Maldade engatilhada. Agora é só disfarçar.");
     else{
       h+=hostBox("Escolha uma carta para melar a vida dos outros, ou guarde. Só uma por rodada.")+`<div class="hand">${mine.cards.map((c,i)=>`<div class="card ${pickCard===i?"sel":""}" data-c="${i}">${E(CARDS[c].e)}<b>${CARDS[c].n}</b>${CARDS[c].d}</div>`).join("")}</div>`;
       const cd=pickCard!=null&&CARDS[mine.cards[pickCard]];
-      if(cd&&cd.t)h+=`<b style="text-align:center;display:block">Quem vai pagar o mico?</b><div class="targets">${S.players.filter(p=>p.id!==me).sort((a,b)=>b.pos-a.pos).map(p=>`<button data-t="${esc(p.id)}" class="${pickT===p.id?"sel":""}">${ava(p)}${esc(p.name)} <span class="tag">(casa ${p.pos})</span></button>`).join("")}</div>`;
+      if(cd&&cd.t)h+=`<b style="text-align:center;display:block">Quem vai pagar o mico?</b><div class="targets">${S.players.filter(p=>p.id!==me).sort((a,b)=>b.pos-a.pos).map(p=>`<button data-t="${esc(p.id)}" class="${pickT===p.id?"sel":""}">${ava(p)}${nm(p)} <span class="tag">(casa ${p.pos})</span></button>`).join("")}</div>`;
       h+=`<button id="use" ${!cd||(cd.t&&!pickT)?"disabled":""}>${cd?"Soltar a pegadinha!":"Escolha uma carta"}</button><button class="alt" id="pass">Guardar as cartas (passar)</button>`;
     }
     h+=waiting();
@@ -565,7 +571,7 @@ function render(){
   }else{
     const w=winners(S.players);
     h=`<div id="bslot"></div><h2>Fim de jogo!</h2><div class="crowd">${w.map(p=>`<span class="win">${ava(p,"r")}</span>`).join("")}</div><h1>${w.map(p=>esc(p.name)).join(" & ")}</h1><h2>${w.length>1?"empate! Ninguém ganhou, ninguém vai aceitar.":pick(["mentiu tão bem que até a mãe acreditou","é o campeão da lorota!","o rei da cara de pau"])}</h2>`;
-    h+=`<div class="panel">${[...S.players].sort((a,b)=>b.pos-a.pos||b.score-a.score).map((p,i)=>`<div class="row" style="padding:3px 0"><b>${i+1}º</b>${ava(p,w.includes(p)?"r":"s")}<b>${esc(p.name)}</b><span class="sp"></span><b>casa ${p.pos}</b></div>`).join("")}</div><p style="text-align:center">${(()=>{const l=[...S.players].sort((a,b)=>a.pos-b.pos||a.score-b.score)[0];return esc(l.name)+" ficou em último. "+pick(["Vai pagar o lanche.","Treine a cara de pau.","Quem mandou confiar nos outros?"])})()}</p>`;
+    h+=`<div class="panel">${[...S.players].sort((a,b)=>b.pos-a.pos||b.score-a.score).map((p,i)=>`<div class="row" style="padding:3px 0"><b>${i+1}º</b>${ava(p,w.includes(p)?"r":"s")}<b>${nm(p)}</b><span class="sp"></span><b>casa ${p.pos}</b></div>`).join("")}</div><p style="text-align:center">${(()=>{const l=[...S.players].sort((a,b)=>a.pos-b.pos||a.score-b.score)[0];return esc(l.name)+" ficou em último. "+pick(["Vai pagar o lanche.","Treine a cara de pau.","Quem mandou confiar nos outros?"])})()}</p>`;
     h+=isHost?`<button id="again">Jogar de novo</button>`:"";
   }
   if(isHost)h+=`<button class="alt" id="mute">${muted?"Ligar":"Desligar"} sons e voz</button><button class="alt" data-zoa>${zoaLabel()}</button>`;
@@ -578,7 +584,7 @@ function render(){
   const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
   const d=$("#def"); if(d){d.oninput=()=>draft=d.value;if(focused){d.focus();d.setSelectionRange(draft.length,draft.length)}}
   on("ok",()=>{if(!draft.trim()){const d=$("#def");d.classList.remove("fx");void d.offsetWidth;d.classList.add("fx");d.focus();return toast("Escreve alguma coisa!")}sent=true;act("answer",{text:draft});$("#ok").textContent="Enviado! (pode trocar)"});
-  on("start",()=>{H.players.forEach(p=>{p.score=0;p.pos=0;p.shield=false;p.cards=[pickc()]});H.by={};nextRound()});
+  on("start",()=>{H.players.forEach(p=>{p.score=0;p.pos=0;p.shield=false;p.cards=[]});H.by={};nextRound()});
   on("next",()=>{toCard();publish()});
   on("next2",()=>{nextRound()});
   bindZoa();on("mute",()=>{muted=!muted;if(muted)hush();render()});
@@ -595,5 +601,13 @@ function render(){
 $("#taunts").innerHTML=TAUNTS.map(t=>`<button>${t}</button>`).join("");
 let last=0;$("#taunts").onclick=e=>{if(e.target.tagName!=="BUTTON"||Date.now()-last<1500)return;last=Date.now();send("taunt",{n:name,t:e.target.textContent});$("#taunts").hidden=true;$("#taunts").dataset.open=""};
 $("#fab").onclick=()=>{const t=$("#taunts");t.dataset.open=t.dataset.open?"":"1";t.hidden=!t.dataset.open};
-render();
+function resume(){
+  const code=tab("room"),role=tab("role"); if(!code||!role||!name)return false;
+  if(role==="host"){try{const h=JSON.parse(tab("H")||"null");if(!h||!h.players)return false;host();H=h;
+    bots=H.players.filter(p=>isBot(p.id)).map(p=>{const b=newBot(p.name);b.id=p.id;b.av=p.av;return b})}catch(e){return false}}
+  $("#app").innerHTML=`<h1>Lorota!</h1><h2>reconectando à sala ${esc(code)}...</h2>`;
+  connect(code,()=>{if(role==="host"){stage="";publish()}else act("join",{name,av:myAv})});
+  return true;
+}
+if(!resume())render();
 </script></body></html>
