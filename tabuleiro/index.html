@@ -2,96 +2,94 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lorota! tabuleiro dos falsários</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{--y:#ffcb1f;--p:#2a0838;--cream:#fff8e6;--red:#e01b45;--green:#1fb55a}
+:root{--ink:#15131a;--y:#ffd60a;--red:#ff3b30;--cyan:#19b5fe;--mag:#ff4fa3;--green:#2ec866;--paper:#fffbe8}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html,body{background:#2a0838;overflow-x:hidden}
-body{color:#fff;min-height:100dvh;font-family:Nunito,system-ui,sans-serif;font-weight:600;background:radial-gradient(ellipse at 50% 0%,#7a1d8c,#2a0838 70%) fixed}
-main{max-width:460px;margin:auto;padding:12px 14px 96px;display:flex;flex-direction:column;gap:12px}
-h1,h2,.big,button,.stamp,.timer{font-family:'Lilita One',Nunito,sans-serif;font-weight:400}
-h1{font-size:56px;line-height:1;text-align:center;color:var(--y);-webkit-text-stroke:7px var(--p);paint-order:stroke;text-shadow:0 5px 0 #0005}
-h2{text-align:center;font-size:19px;opacity:.9}
-.panel{background:var(--cream);color:var(--p);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0006}
-.word{font-family:'Lilita One';font-size:40px;text-align:center;overflow-wrap:anywhere;color:var(--y);-webkit-text-stroke:6px var(--p);paint-order:stroke}
-input,textarea{width:100%;font:700 18px Nunito,sans-serif;color:var(--p);background:#fff;border:3px solid var(--p);border-radius:12px;padding:10px 12px}
+html,body{background:#ffd60a;overflow-x:hidden}
+body{color:var(--ink);min-height:100dvh;font-family:'Comic Neue',system-ui,sans-serif;font-weight:700;background:#ffd60a radial-gradient(circle,#ff3b3040 2.2px,transparent 2.8px) 0 0/15px 15px fixed}
+main{max-width:460px;margin:auto;padding:12px 14px 96px;display:flex;flex-direction:column;gap:14px}
+h1,h2,.big,button,.stamp,.timer,.word{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em}
+h1{font-size:68px;line-height:.95;text-align:center;color:var(--red);-webkit-text-stroke:7px var(--ink);paint-order:stroke;text-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg);margin:6px 0 2px}
+h2{text-align:center;font-size:24px;color:var(--ink)}
+.panel{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.word{font-size:46px;line-height:1;text-align:center;overflow-wrap:anywhere;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke;text-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+input,textarea{width:100%;font:900 18px 'Comic Neue',sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}
 textarea{resize:none;line-height:1.3}
-button{font-size:19px;min-height:50px;padding:8px 14px;width:100%;cursor:pointer;background:var(--y);color:var(--p);border:0;border-radius:14px;box-shadow:0 5px 0 #a8690a}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 #a8690a}
+button{font-size:23px;min-height:52px;padding:8px 14px;width:100%;cursor:pointer;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);-webkit-text-stroke:1px var(--ink);paint-order:stroke;text-shadow:2px 2px 0 var(--ink)}
+button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
 button:disabled{opacity:.5}
-button.alt{background:#fff;box-shadow:0 5px 0 #999;font-size:16px;min-height:48px}
-button.sel{background:#fff;outline:4px solid var(--y)}
+button.alt{background:#fff;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;font-size:19px;min-height:48px}
+button.sel{background:var(--y);color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
 .row{display:flex;gap:8px;align-items:center}.row>button{flex:1}
 .sp{flex:1}
-.tag{font-size:13px;opacity:.85}
-.timer{font-size:26px;text-align:center;color:var(--y)}
+.tag{font-size:13px;opacity:.8}
+.timer{font-size:30px;text-align:center;color:var(--ink)}
 .av{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
-.ava{display:block;width:46px;height:46px;border-radius:50%;border:3px solid #fff;overflow:hidden;flex:none;background:#fff;position:relative}
-.ava.off{opacity:.4;filter:grayscale(.6)}
-.ava.ok::after{content:"✓";position:absolute;right:-2px;bottom:-4px;background:var(--green);color:#fff;border-radius:50%;width:18px;height:18px;font:700 12px/18px Nunito;text-align:center}
+.ava{display:block;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);overflow:hidden;flex:none;background:#fff;position:relative}
+.ava.off{opacity:.45;filter:grayscale(.7)}
+.ava.ok::after{content:"✓";position:absolute;right:-2px;bottom:-4px;background:var(--green);color:#fff;border:2px solid var(--ink);border-radius:50%;width:18px;height:18px;font:900 12px/14px 'Comic Neue';text-align:center}
 .crowd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.host{display:flex;align-items:center;gap:10px}
-.host .ava{width:62px;height:62px;border-color:var(--y)}
-.bubble{background:#fff;color:var(--p);border-radius:16px;padding:8px 12px;flex:1;font-size:15px;line-height:1.2}
-.picker{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
-.picker .ava{width:54px;height:54px;cursor:pointer;opacity:.7}.picker .ava.me{opacity:1;border-color:var(--y);transform:scale(1.12)}
+.host{display:flex;align-items:center;gap:14px}
+.host .ava{width:66px;height:66px;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.bubble{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:9px 13px;flex:1;font-size:16px;line-height:1.2;position:relative;box-shadow:3px 3px 0 var(--ink)}
+.bubble::before{content:"";position:absolute;left:-14px;top:22px;border:8px solid transparent;border-right:12px solid var(--ink)}
+.bubble::after{content:"";position:absolute;left:-9px;top:23px;border:7px solid transparent;border-right:10px solid #fff}
+.picker{display:flex;gap:8px;overflow-x:auto;padding:8px 4px}
+.picker .ava{width:54px;height:54px;cursor:pointer;opacity:.75}.picker .ava.me{opacity:1;border-color:var(--red);transform:scale(1.14);box-shadow:3px 3px 0 var(--ink)}
 /* tabuleiro */
-#boardwrap{position:relative;width:100%;aspect-ratio:1;background:linear-gradient(#5b1470,#3a0c4d);border-radius:18px;padding:6px;box-shadow:0 5px 0 #0006;border:3px solid #ffffff33}
+#boardwrap{position:relative;width:100%;aspect-ratio:1;background:#fff;border-radius:10px;padding:6px;box-shadow:6px 6px 0 var(--ink);border:4px solid var(--ink)}
 #grid{position:absolute;inset:6px}
 .tile{position:absolute;width:20%;height:20%;padding:2px}
-.tile div{width:100%;height:100%;border-radius:12px;display:flex;align-items:flex-start;justify-content:flex-start;font:800 11px Nunito;padding:3px 4px;color:#3a2a00;position:relative}
-.tile:nth-child(odd) div{background:#ffe9a8}.tile:nth-child(even) div{background:#ffd0e6}
-.tile.bonus div{background:#9af0b4}.tile.hole div{background:#a9a2b8}.tile.gift div{background:#9fd8ff}.tile.end div{background:var(--y)}.tile.start div{background:#fff}
-.tile img{position:absolute;right:50%;bottom:6%;width:46%;translate:50% 0;opacity:.95}
-.tile b{position:relative;z-index:1}
+.tile div{width:100%;height:100%;border-radius:6px;border:2.5px solid var(--ink);display:flex;align-items:flex-start;justify-content:flex-start;font:400 14px Bangers;letter-spacing:.03em;padding:2px 4px;color:var(--ink);position:relative}
+.tile:nth-child(odd) div{background:#fff1a8}.tile:nth-child(even) div{background:#ffc6dc}
+.tile.bonus div{background:#7ae582}.tile.hole div{background:#a7a9b4}.tile.end div{background:var(--y)}.tile.start div{background:#fff}
+.tile img{position:absolute;right:50%;bottom:6%;width:46%;translate:50% 0}
+.tile.start div,.tile.end div{font-size:11px;padding:2px 3px}.tile b{position:relative;z-index:1;font-weight:400}
 #pawns{position:absolute;inset:6px;pointer-events:none}
-.pawn{position:absolute;border-radius:50%;border:2.5px solid #fff;background:#fff;transition:left .3s,top .3s;z-index:2;box-shadow:0 2px 3px #0007}
-.pawn.me{border-color:var(--y);z-index:3;box-shadow:0 0 0 2px var(--y),0 2px 4px #000a}
+.pawn{position:absolute;border-radius:50%;border:3px solid var(--ink);background:#fff;transition:left .3s,top .3s;z-index:2;box-shadow:2px 2px 0 var(--ink)}
+.pawn.me{border-color:var(--ink);z-index:3;box-shadow:0 0 0 3px var(--red),2px 2px 0 3px var(--ink)}
 .pawn img.av{border-radius:50%}
 .pawn .sh{position:absolute;right:-30%;top:-30%;width:55%}
 .pawn.hop{animation:hop .28s}
 @keyframes hop{50%{transform:translateY(-35%) scale(1.15)}}
 .pawn.tomba{animation:tomba .8s}
 @keyframes tomba{20%{transform:rotate(-40deg) scale(1.3)}60%{transform:rotate(380deg) scale(.7)}100%{transform:none}}
-.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.chip{min-width:0}.chip b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip{background:#ffffff1f;border-radius:10px;padding:4px 2px;text-align:center;font-size:12px;line-height:1.1;overflow:hidden}
-.chip .ava{width:28px;height:28px;margin:0 auto 2px;border-width:2px}
-.chip.me{outline:2px solid var(--y)}
-.chip i{font-style:normal;color:var(--y)}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.chip{min-width:0}.chip b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
+.chip{background:#fff;border:2.5px solid var(--ink);border-radius:8px;padding:4px 2px;text-align:center;font-size:12px;line-height:1.1;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+.chip .ava{width:30px;height:30px;margin:0 auto 2px;border-width:2px}
+.chip.me{background:var(--y)}
+.chip i{font-style:normal;font-weight:900;color:var(--red)}
 /* respostas */
-.opt{display:flex;gap:10px;align-items:center;text-align:left;font:700 17px/1.25 Nunito;background:var(--cream);color:var(--p);box-shadow:0 4px 0 #0006;border-radius:14px;padding:12px;min-height:56px}
-.opt b{font-family:'Lilita One';font-size:22px;color:var(--red);flex:none;width:22px}
-.opt.sel{background:var(--y);outline:3px solid #fff}
-.opt:disabled{opacity:.55}
-.entry{position:relative;background:var(--cream);color:var(--p);border-radius:14px;padding:10px 12px 14px;box-shadow:0 4px 0 #0006}
-.entry.real{background:#b8f2c9}
-.entry p:first-child{font-size:16px;padding-right:92px;line-height:1.25}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;font:900 18px/1.25 'Comic Neue';-webkit-text-stroke:0;text-shadow:none;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:8px;padding:12px;min-height:56px}
+.opt b{font-family:Bangers;font-weight:400;font-size:26px;color:var(--red);flex:none;width:24px}
+.opt.sel{background:var(--y)}
+.opt:disabled{opacity:.6}
+.entry{position:relative;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:10px 12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.entry.real{background:#b6f2c5}
+.entry p:first-child{font-size:17px;padding-right:96px;line-height:1.25}
 .faces{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.faces .ava{width:32px;height:32px;border-width:2px}
-.stamp{position:absolute;right:6px;top:8px;font-size:17px;padding:1px 8px;border:3px solid;border-radius:8px;transform:rotate(-8deg);color:var(--red);background:#fff;animation:bate .35s cubic-bezier(.3,1.6,.5,1) backwards}
-.stamp.v{color:#0c7a35}
+.stamp{position:absolute;right:6px;top:8px;font-size:20px;padding:0 8px;border:3px solid var(--red);border-radius:6px;transform:rotate(-8deg);color:var(--red);background:#fff;animation:bate .35s cubic-bezier(.3,1.6,.5,1) backwards}
+.stamp.v{color:#0c7a35;border-color:#0c7a35}
 @keyframes bate{from{opacity:0;transform:rotate(-25deg) scale(3)}}
-/* cartas */
-.hand{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 2px}
-.card{width:auto;background:var(--cream);color:var(--p);border-radius:14px;padding:8px;text-align:center;box-shadow:0 4px 0 #0006;cursor:pointer;border:3px solid transparent;font-size:14px;line-height:1.15}
-.card img{width:44px;height:44px;display:block;margin:0 auto 4px}.card b{font-family:'Lilita One';font-size:15px;font-weight:400;display:block}
-.card.sel{border-color:var(--red);transform:translateY(-4px)}
-.targets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.targets button{width:auto;min-height:48px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:6px;font-size:15px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.targets button{width:100%;min-width:0;text-align:left;min-height:50px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:6px;font:900 16px 'Comic Neue';background:#fff;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.targets button.sel{background:var(--y);box-shadow:0 0 0 3px var(--red),4px 4px 0 3px var(--ink)}
 .targets .ava{width:34px;height:34px;border-width:2px}
-.logline{background:#ffffff1f;border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.25;opacity:0;transform:translateY(8px);transition:.4s}
+.logline{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:9px 12px;font-size:16px;line-height:1.25;opacity:0;transform:translateY(8px);transition:.4s}
 .logline.on{opacity:1;transform:none}
-.logline img{width:22px;height:22px;vertical-align:-5px}
-.cap{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:6;background:#2a0838b0;border-radius:16px;pointer-events:none;text-align:center}.cap img{width:110px;height:110px;animation:bate .4s cubic-bezier(.3,1.6,.5,1)}.cap b{font-family:'Lilita One';font-size:30px;font-weight:400;color:var(--y);-webkit-text-stroke:5px var(--p);paint-order:stroke}.cap span{font-size:15px;padding:0 14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;justify-content:center;opacity:.95}.legend img{width:18px;height:18px;vertical-align:-4px}
-.how{background:#ffffff1a;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.35}.how summary{font:400 19px 'Lilita One';cursor:pointer}
+.logline img{width:24px;height:24px;vertical-align:-6px}
+.cap{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:6;background:#15131ac4;border-radius:8px;pointer-events:none;text-align:center;padding:10px}.cap img{width:110px;height:110px;animation:bate .4s cubic-bezier(.3,1.6,.5,1)}.cap b{font-family:Bangers;font-size:42px;font-weight:400;color:var(--y);-webkit-text-stroke:6px var(--ink);paint-order:stroke;text-shadow:4px 4px 0 var(--red);transform:rotate(-4deg)}.cap span{color:#fff;font-size:16px;font-weight:900}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;font-weight:900;justify-content:center}.legend img{width:20px;height:20px;vertical-align:-5px}
+.how{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font-size:16px;line-height:1.35}.how summary{font:400 24px Bangers;letter-spacing:.04em;cursor:pointer}
 .fx{animation:shake .4s}
 .fly{position:fixed;z-index:50;width:54px;height:54px;pointer-events:none;left:0;top:0}
-#taunts{position:fixed;bottom:64px;left:8px;right:8px;background:#1a0524f5;padding:8px;display:flex;flex-wrap:wrap;gap:8px;z-index:20;border-radius:14px}
-#fab{position:fixed;right:12px;bottom:12px;z-index:21;width:52px;min-height:52px;height:52px;border-radius:50%;padding:0;font-size:24px}
-#taunts button{width:auto;flex:none;font:700 14px Nunito;min-height:44px;background:#fff3;color:#fff;box-shadow:none;border:1.5px solid #fff6}
+#taunts{position:fixed;bottom:70px;left:8px;right:8px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px;display:flex;flex-wrap:wrap;gap:8px;z-index:20;border-radius:10px}
+#fab{position:fixed;right:12px;bottom:12px;z-index:21;width:54px;min-height:54px;height:54px;border-radius:50%;padding:0;font-size:24px;background:var(--cyan)}
+#taunts button{width:auto;flex:none;font:900 14px 'Comic Neue';min-height:44px;background:var(--y);color:var(--ink);box-shadow:2px 2px 0 var(--ink);-webkit-text-stroke:0;text-shadow:none}
 #toasts{position:fixed;left:0;right:0;top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
-.toast{background:#000c;color:#fff;padding:9px 14px;border-radius:12px;font:700 14px Nunito;max-width:92%}
+.toast{background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;border:2px solid #fff;font:900 15px 'Comic Neue';max-width:92%}
 .conf{position:fixed;top:-12px;width:8px;height:14px;z-index:40;animation:cai 2.6s linear forwards;pointer-events:none}
 @keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
 .shake{animation:shake .4s}
@@ -120,14 +118,7 @@ let ch,isHost=false,H=null,S=null,room="",name=store("nome")||"",myAv=store("av"
 const TILE=Array.from({length:LEN+1},(_,i)=>i===0?"start":i===LEN?"end":[5,11,17,21].includes(i)?"bonus":[7,13,19,22].includes(i)?"hole":"n");
 const TILEINFO={bonus:["2b50","+2"],hole:["1f573","−2"],end:["1f3c6",""],start:["1f3c1",""]};
 const E=c=>`<img src="e/${c}.svg" alt="">`;
-const CARDS={
-  banana:{e:"1f34c",n:"Casca de banana",d:"Alguém escorrega e volta 3 casas",t:1},
-  trovao:{e:"26a1",n:"Trovão no líder",d:"Quem está na frente volta 3 casas",t:0},
-  ladrao:{e:"1f977",n:"Ladrão de casas",d:"Rouba 2 casas de alguém",t:1},
-  escudo:{e:"1f6e1",n:"Escudo",d:"Bloqueia a próxima pegadinha em você",t:0},
-  foguete:{e:"1f680",n:"Foguete",d:"Você avança 3 casas",t:0}
-};
-const DECK=["banana","banana","trovao","ladrao","escudo","foguete"];
+const CARDS={mico:{e:"1f34c",n:"Mico da rodada"}};
 const isBot=id=>String(id).startsWith("bot-"), RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 function connect(code,then){
@@ -170,7 +161,7 @@ function host(){
 const P=id=>H.players.find(p=>p.id===id);
 function freeAv(w){const used=H.players.map(p=>p.av);if(w!==9&&!used.includes(w))return w;return [10,11,12,13,14,15,0,1,2,3,4,5,6,7,8].find(i=>!used.includes(i))??w}
 const pickc=()=>DECK[Math.random()*DECK.length|0];
-function grant(p,why){if(p.cards.length>=2)return;p.cards.push(pickc());(H.got[p.id]=H.got[p.id]||[]).push(why)}
+function grant(){}
 function hostAct(a){
   if(a.type==="join"){ if(!/^[\w-]{1,12}$/.test(String(a.id)))return;
     if(!P(a.id)){ if(H.players.length>=MAX&&H.phase==="lobby"&&bots.length){const b=bots.pop();H.players=H.players.filter(p=>p.id!==b.id)} if(H.players.length>=MAX||H.phase!=="lobby"){send("state",{deny:a.id,full:H.players.length>=MAX});return}
@@ -187,17 +178,17 @@ function hostAct(a){
   }
   if(a.type==="card"&&H.phase==="card"&&a.round===H.round){
     const p=P(a.id);
-    if(a.id in H.plays)return;
-    if(a.c==null){H.plays[a.id]={c:null}}
-    else{const c=CARDS[a.c];if(!c||!p.cards.includes(a.c))return;if(c.t&&(!P(a.t)||a.t===a.id))return;H.plays[a.id]={c:a.c,t:a.t}}
-    if(H.players.every(p=>!p.cards.length||p.id in H.plays))toHit();
+    if(!p||a.id in H.plays)return;
+    if(a.t==null){H.plays[a.id]={t:null}}
+    else{if(!P(a.t)||a.t===a.id)return;H.plays[a.id]={t:a.t}}
+    if(H.players.every(p=>p.id in H.plays))toHit();
   }
   rush();publish();
 }
 function rush(){
   const key=H.phase+H.round; if(!H.deadline||H.rushed===key)return;
   const hs=H.players.filter(p=>!isBot(p.id)); if(hs.length<3)return;
-  const done=hs.filter(p=>H.phase==="write"?p.id in H.answers:H.phase==="vote"?p.id in H.votes:H.phase==="card"?(!p.cards.length||p.id in H.plays):true).length;
+  const done=hs.filter(p=>H.phase==="write"?p.id in H.answers:H.phase==="vote"?p.id in H.votes:H.phase==="card"?p.id in H.plays:true).length;
   if(done>=Math.ceil(hs.length*.6)&&done<hs.length){H.rushed=key;H.deadline=Math.min(H.deadline,Date.now()+20000)}
 }
 const leader=(ex)=>{const l=H.players.filter(p=>p.id!==ex);const m=Math.max(...l.map(p=>p.pos));return l.filter(p=>p.pos===m)};
@@ -234,7 +225,7 @@ function toReveal(){
   H.phase="reveal";H.deadline=0;
 }
 function toCard(){
-  if(H.players.every(p=>!p.cards.length)){return nextRound()}
+  if(H.players.length<3){return nextRound()}
   H.phase="card";H.plays={};H.hit=[];H.deadline=Date.now()+T_CARD*1000;
 }
 const T_=(a,b)=>({
@@ -247,23 +238,18 @@ const T_=(a,b)=>({
   bloq:[`A pegadinha de ${a} bateu no escudo de ${b} e voltou chorando.`,`${b} estava de escudo: ${a} tentou e passou vergonha!`,`Plim! O escudo de ${b} defendeu e ${a} ficou olhando pro teto.`]
 });
 function toHit(){
-  const evs=[], plays=Object.entries(H.plays).filter(([,v])=>v.c).sort(()=>Math.random()-.5);
-  for(const[id,pl]of plays){
-    const a=P(id); if(!a)continue; const i=a.cards.indexOf(pl.c); if(i<0)continue; a.cards.splice(i,1);
-    let t=null; if(pl.c==="trovao"){const L=leader(a.id);t=L[Math.random()*L.length|0]}else if(CARDS[pl.c].t)t=P(pl.t);
-    const ev={c:pl.c,a:a.id,t:t&&t.id,blocked:false,ch:{}}, pick=l=>l[Math.random()*l.length|0];
-    const txt=k=>pick(T_(a.name,t?t.name:"")[k]);
-    if(pl.c==="escudo"){a.shield=true;ev.txt=txt("escudo")}
-    else if(pl.c==="foguete"){a.pos=Math.min(LEN,a.pos+3);ev.ch[a.id]=a.pos;ev.txt=txt("foguete")}
-    else if(t&&t.shield){t.shield=false;ev.blocked=true;ev.txt=txt("bloq");ev.sh=t.id}
-    else if(t){
-      if(pl.c==="banana"){t.pos=Math.max(0,t.pos-3);ev.ch[t.id]=t.pos}
-      if(pl.c==="trovao"){t.pos=Math.max(0,t.pos-3);ev.ch[t.id]=t.pos}
-      if(pl.c==="troca"){const d=t.pos-a.pos,m=Math.max(-6,Math.min(6,d));a.pos+=m;t.pos-=m;ev.ch[a.id]=a.pos;ev.ch[t.id]=t.pos}
-      if(pl.c==="ladrao"){t.pos=Math.max(0,t.pos-2);a.pos=Math.min(LEN,a.pos+2);ev.ch[t.id]=t.pos;ev.ch[a.id]=a.pos}
-      H.by[t.id]=a.id; ev.txt=txt(pl.c);
-    }
-    evs.push(ev);
+  const cnt={}, voters={};
+  Object.entries(H.plays).forEach(([v,pl])=>{if(pl.t&&P(pl.t)){cnt[pl.t]=(cnt[pl.t]||0)+1;(voters[pl.t]=voters[pl.t]||[]).push(v)}});
+  const mx=Math.max(0,...Object.values(cnt)), evs=[];
+  if(mx>=2){
+    const top=Object.keys(cnt).filter(k=>cnt[k]===mx), tid=top[Math.random()*top.length|0], t=P(tid), vs=voters[tid], vid=vs[Math.random()*vs.length|0];
+    t.pos=Math.max(0,t.pos-2); H.by[tid]=vid;
+    const pk=l=>l[Math.random()*l.length|0];
+    evs.push({c:"mico",a:vid,t:tid,blocked:false,ch:{[tid]:t.pos},n:mx,txt:pk([
+      `${t.name} foi eleito o mico da rodada (${mx} votos) e escorregou 2 casas!`,
+      `${mx} pessoas jogaram a casca de banana: ${t.name} voou e voltou 2 casas.`,
+      `O povo falou: ${t.name} é o mico da vez. Tchau, 2 casas!`,
+      `${t.name} levou ${mx} votos e um tombo de brinde. (−2)`])});
   }
   H.hit=evs;H.phase="hit";H.deadline=0;
 }
@@ -272,7 +258,7 @@ function publish(){
   if(isHost&&!solo&&room){try{tab("H",JSON.stringify(H))}catch(e){}}
   send("state",{phase:H.phase,round:H.round,total:H.total,word:H.word&&H.word[0],fill:H.fill||0,
     players:H.players.map(p=>({id:p.id,name:p.name,av:p.av,score:p.score,pos:p.pos,cards:p.cards,shield:p.shield,
-      done:H.phase==="write"?p.id in H.answers:H.phase==="card"?(!p.cards.length||p.id in H.plays):p.id in H.votes,gain:H.gain[p.id]||0})),
+      done:H.phase==="write"?p.id in H.answers:H.phase==="card"?p.id in H.plays:p.id in H.votes,gain:H.gain[p.id]||0})),
     options:H.phase==="vote"?H.options.map(o=>({k:o.k,text:o.text,mine:o.real?["-"]:o.by})):reveal||H.phase==="card"||H.phase==="hit"?H.options.map(o=>({k:o.k,text:o.text,real:o.real,by:o.by,votes:Object.keys(H.votes).filter(v=>H.votes[v]===o.k)})):[],
     mv:H.mv,got:H.got,hit:H.hit,fooled:H.fooled||[],
     left:H.deadline?Math.max(0,H.deadline-Date.now()):0});
@@ -373,7 +359,10 @@ function direct(){
     if(zoeira&&fooled)lines.push(pick(ZOA.caiu),ZOA.risada);
     bots.forEach(b=>setTimeout(()=>botTaunt(b),rnd(1000,5000)));
   }else if(ph==="card"){
-    bots.forEach(b=>later(rnd(2000,8000),r,ph,()=>{const pl=b.play();hostAct(pl?{type:"card",id:b.id,round:r,c:pl.c,t:pl.t}:{type:"card",id:b.id,round:r,c:null})}));
+    bots.forEach(b=>later(rnd(2000,8000),r,ph,()=>{
+      const others=H.players.filter(p=>p.id!==b.id), rv=H.by[b.id]; let t;
+      if(rv&&P(rv)&&rv!==b.id&&Math.random()<.5)t=rv; else if(Math.random()<.45)t=[...others].sort((x,y)=>y.pos-x.pos)[0].id; else t=others[Math.random()*others.length|0].id;
+      hostAct({type:"card",id:b.id,round:r,t})}));
   }else if(ph==="hit"){
     if(zoeira&&H.hit.some(e=>e.c==="banana"&&!e.blocked))setTimeout(()=>sayClip("Caiu feito um pato, seu Zé ruela!"),1500);
   }else if(ph==="end"){
@@ -462,9 +451,9 @@ async function animHit(k){
     else{SFX.pop();await fly(A,A,emo,true)}
     if(ev.blocked){SFX.pop();toast("🛡 Bloqueou!");hop(ev.t);setMood(ev.t,"r");}
     else{
-      ev.c==="trovao"?SFX.zap():ev.c==="banana"?SFX.slip():ev.c==="troca"?SFX.swap():ev.c==="foguete"?SFX.fan():SFX.pop();
+      SFX.slip();
       for(const id in ev.ch){movePawn(id,ev.ch[id]);const e=BD.pawns[id];if(ev.t&&id===ev.t){setMood(id,"s");e.classList.add("tomba")}else{setMood(id,"r");hop(id)}}
-      if(ev.c==="escudo")setMood(ev.a,"r");
+      
     }
     await sleep(2000);
     for(const id in BD.pawns)BD.pawns[id].classList.remove("tomba");
@@ -519,7 +508,7 @@ function render(){
     <button id="in">Entrar na sala</button><button class="alt" id="new">Criar sala</button></div>
     <div class="panel" style="display:flex;flex-direction:column;gap:10px"><b>Jogar sozinho contra robôs</b><div class="row">${[4,6,9].map(n=>`<button data-bots="${n}">${n} robôs</button>`).join("")}</div></div>
     <button class="alt" data-zoa>${zoaLabel()}</button>
-    <details class="how" open><summary>Como jogar</summary><ol style="padding-left:20px"><li>Aparece uma palavra esquisita. <b>Todo mundo inventa um significado falso.</b></li><li>Depois todos <b>votam no significado verdadeiro</b>, que está misturado entre as mentiras.</li><li>Acertou: anda <b>3 casas</b>. Cada pessoa que caiu na sua lorota: anda <b>2 casas</b> (máximo 6 por rodada).</li><li>Quem <b>caiu na lorota</b> ganha uma <b>carta de pegadinha</b> (máx. 2 na mão) para se vingar: banana, trovão, ladrão, escudo ou foguete.</li><li>Estrela: +2 casas. Buraco: −2 casas.</li><li>Quem chegar na casa 24 vence na hora (depois das pegadinhas). Senão, vence quem estiver mais na frente no fim das rodadas; desempate por pontos. De ${MIN} a ${MAX} jogadores.</li></ol></details>
+    <details class="how" open><summary>Como jogar</summary><ol style="padding-left:20px"><li>Aparece uma palavra esquisita. <b>Todo mundo inventa um significado falso.</b></li><li>Depois todos <b>votam no significado verdadeiro</b>, que está misturado entre as mentiras.</li><li>Acertou: anda <b>3 casas</b>. Cada pessoa que caiu na sua lorota: anda <b>2 casas</b> (máximo 6 por rodada).</li><li>Depois de cada rodada, todo mundo vota em quem deve <b>escorregar na casca de banana</b>. O mais votado (mínimo 2 votos) <b>volta 2 casas</b>.</li><li>Estrela: +2 casas. Buraco: −2 casas.</li><li>Quem chegar na casa 24 vence na hora (depois do mico). Senão, vence quem estiver mais na frente no fim das rodadas; desempate por pontos. De ${MIN} a ${MAX} jogadores.</li></ol></details>
     <p class="tag">Personagens: arte própria. Ícones: Twemoji (CC BY 4.0). Voz: Otávio, modelo Phonon da Gradium (CC BY-NC 4.0, uso não comercial).</p>`;
     bindZoa();
     app.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{myAv=+b.dataset.av;store("av",myAv);app.querySelectorAll(".picker .ava").forEach(x=>x.classList.toggle("me",x===b))});
@@ -548,25 +537,22 @@ function render(){
   }else if(S.phase==="reveal"){
     h+=`<div id="bslot"></div>${legend()}`;
     h+=`<div class="panel"><b>Casas andadas</b>${[...S.players].sort((a,b)=>((S.mv[b.id]||{}).to-(S.mv[b.id]||{}).from)-((S.mv[a.id]||{}).to-(S.mv[a.id]||{}).from)).map(p=>{const m=S.mv[p.id]||{from:0,to:0,fin:0};const g=S.got[p.id]||[];const ex=m.fin-m.to;return `<div class="row" style="padding:3px 0">${ava(p,p.gain>=3?"r":p.gain?"n":"s")}<b>${nm(p)}</b><span class="sp"></span><span class="tag">${g.length?"caiu na lorota: ganhou carta":""}${ex?" "+(ex>0?"estrela +"+ex+" incluída":"buraco "+ex+" incluído"):""}</span><b>${m.fin-m.from>=0?"+":""}${m.fin-m.from}</b></div>`}).join("")}</div>`;
-    h+=isHost?`<button id="next">${S.players.some(p=>p.cards.length)?"Hora das pegadinhas":(S.round>=S.total||S.players.some(p=>p.pos>=LEN))?"Ver o campeão":"Próxima rodada"}</button>`:`<p class="tag" style="text-align:center">O anfitrião vai chamar as pegadinhas...</p>`;
+    h+=isHost?`<button id="next">${S.players.length>=3?"Quem paga o mico?":(S.round>=S.total||S.players.some(p=>p.pos>=LEN))?"Ver o campeão":"Próxima rodada"}</button>`:`<p class="tag" style="text-align:center">O anfitrião vai chamar a votação do mico...</p>`;
     h+=`<div class="panel" style="padding:6px 14px"><p class="word" style="font-size:32px">${esc(S.word)}</p></div>`;
     const ent=(o,i)=>`<div class="entry ${o.real?"real":""}"><p>${esc(o.text)}.</p><p class="tag">${o.real?"verbete verdadeiro"+(o.by.length?" · sabichão: "+o.by.map(who).join(", "):""):"forjado por "+o.by.map(who).join(", ")}</p><div class="faces">${o.votes.map(v=>{const p=byId(v);return p?ava(p,o.real?"r":"s"):""}).join("")}</div><span class="stamp ${o.real?"v":""}" style="animation-delay:${.4+Math.min(i,6)*.4}s">${o.real?"AUTÊNTICO":"FALSO"}</span></div>`;
     const srt=[...S.options].sort((a,b)=>a.real-b.real), hot=srt.filter(o=>o.real||o.votes.length), cold=srt.filter(o=>!o.real&&!o.votes.length);
     h+=hot.map(ent).join("")+(cold.length?`<details><summary class="tag">Mentiras que ninguém comprou (${cold.length})</summary>${cold.map(ent).join("")}</details>`:"");
   }else if(S.phase==="card"){
-    h+=`<div class="timer" id="t"></div><div id="bslot"></div>${legend()}`;
-    if(!mine.cards.length)h+=hostBox("Sem cartas. Caiu na lorota de alguém? Aí você ganha uma pegadinha.");
-    else if(mine.done)h+=hostBox("Maldade engatilhada. Agora é só disfarçar.");
+    h+=`<div class="timer" id="t"></div><div id="bslot"></div>`;
+    if(mine.done)h+=hostBox("Voto dado. Agora é só disfarçar e fazer cara de santo.");
     else{
-      h+=hostBox("Escolha uma carta para melar a vida dos outros, ou guarde. Só uma por rodada.")+`<div class="hand">${mine.cards.map((c,i)=>`<div class="card ${pickCard===i?"sel":""}" data-c="${i}">${E(CARDS[c].e)}<b>${CARDS[c].n}</b>${CARDS[c].d}</div>`).join("")}</div>`;
-      const cd=pickCard!=null&&CARDS[mine.cards[pickCard]];
-      if(cd&&cd.t)h+=`<b style="text-align:center;display:block">Quem vai pagar o mico?</b><div class="targets">${S.players.filter(p=>p.id!==me).sort((a,b)=>b.pos-a.pos).map(p=>`<button data-t="${esc(p.id)}" class="${pickT===p.id?"sel":""}">${ava(p)}${nm(p)} <span class="tag">(casa ${p.pos})</span></button>`).join("")}</div>`;
-      h+=`<button id="use" ${!cd||(cd.t&&!pickT)?"disabled":""}>${cd?"Soltar a pegadinha!":"Escolha uma carta"}</button><button class="alt" id="pass">Guardar as cartas (passar)</button>`;
+      h+=hostBox("Quem merece escorregar na casca de banana? O mais votado volta 2 casas (precisa de pelo menos 2 votos).")+`<div class="targets">${S.players.filter(p=>p.id!==me).sort((a,b)=>b.pos-a.pos).map(p=>`<button data-t="${esc(p.id)}" class="${pickT===p.id?"sel":""}">${ava(p)}${nm(p)} <span class="tag">(casa ${p.pos})</span></button>`).join("")}</div>`;
+      h+=`<button id="use" ${!pickT?"disabled":""}>${pickT?"Jogar a casca!":"Escolha a vítima"}</button><button class="alt" id="pass">Poupar todo mundo</button>`;
     }
     h+=waiting();
   }else if(S.phase==="hit"){
-    h+=`<div id="bslot"></div>${chips()}<b class="big" style="font-size:22px;text-align:center">Pegadinhas da rodada</b>`;
-    h+=S.hit.length?S.hit.map((e,i)=>`<div class="logline ${i<(hitShown[key]||0)?"on":""}" id="hl${i}">${E(CARDS[e.c].e)} ${esc(e.txt)}</div>`).join(""):`<div class="logline on">${pick(["Ninguém teve coragem. Turma bonzinha ou com medo de revide?","Zero pegadinhas. Que tédio de gente educada."])}</div>`;
+    h+=`<div id="bslot"></div>${chips()}<b class="big" style="font-size:22px;text-align:center">O mico da rodada</b>`;
+    h+=S.hit.length?S.hit.map((e,i)=>`<div class="logline ${i<(hitShown[key]||0)?"on":""}" id="hl${i}">${E(CARDS[e.c].e)} ${esc(e.txt)}</div>`).join(""):`<div class="logline on">${pick(["Ninguém juntou votos pra derrubar ninguém. Turma bonzinha ou com medo de revide?","Nenhuma casca de banana colou. Que tédio de gente educada."])}</div>`;
     h+=isHost?`<button id="next2" ${S.hit.length&&hitDone!==key?"disabled":""}>${(S.round>=S.total||S.players.some(p=>p.pos>=LEN))?"Ver o campeão":"Próxima rodada"}</button>`:"";
   }else{
     const w=winners(S.players);
@@ -593,10 +579,9 @@ function render(){
   app.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{H.fill=+b.dataset.fill;syncBots();render.sig="";publish()});
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{H.total=+b.dataset.n;render.sig="";publish()});
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{myVote=b.dataset.k;act("vote",{k:myVote});render()});
-  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{pickCard=+b.dataset.c;pickT=null;SFX.pop();render()});
-  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{pickT=b.dataset.t;render()});
-  on("use",()=>{const u=$("#use");if(u.disabled)return;u.disabled=true;const c=mine.cards[pickCard];act("card",{c,t:pickT});pickCard=pickT=null});
-  on("pass",()=>{$("#pass").disabled=true;act("card",{c:null})});
+    app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{pickT=b.dataset.t;render()});
+  on("use",()=>{const u=$("#use");if(u.disabled)return;u.disabled=true;act("card",{t:pickT});pickT=null});
+  on("pass",()=>{$("#pass").disabled=true;act("card",{t:null})});
 }
 $("#taunts").innerHTML=TAUNTS.map(t=>`<button>${t}</button>`).join("");
 let last=0;$("#taunts").onclick=e=>{if(e.target.tagName!=="BUTTON"||Date.now()-last<1500)return;last=Date.now();send("taunt",{n:name,t:e.target.textContent});$("#taunts").hidden=true;$("#taunts").dataset.open=""};
